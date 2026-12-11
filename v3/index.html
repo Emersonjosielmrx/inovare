@@ -92,6 +92,11 @@ function escolher(arq, nome) {
   if (!fwOk) return;
   window.PAYLOAD_FILE = arq;
   window.PAYLOAD_NAME = nome;
+  // 14.02 e outros leem payload_path do sessionStorage; setar antes do exploit rodar
+  try {
+    sessionStorage.setItem("payload_path", "./" + arq);
+    sessionStorage.setItem("PL_URL", "./" + arq);
+  } catch (e) {}
   b1.classList.add("disabled"); b2.classList.add("disabled");
   window.log("Carregando " + nome + "... (aguarde ate 60 segundos)", "#facc15");
   var s = document.createElement('script');
