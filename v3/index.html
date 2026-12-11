@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <title>Inovare Desbloqueio - Escolha o modo</title>
 <link rel="stylesheet" href="style.css">
+<style>
+body { background:#111; color:#fff; font-family:Arial,sans-serif; text-align:center; margin:0; padding:20px; }
+h1 { color:#facc15; font-size:34px; margin:10px 0 8px; }
+#progress { font-size:22px; color:#fff; margin:0 0 30px; min-height:28px; }
+.opt {
+  display:block; width:70%; max-width:600px; margin:18px auto;
+  padding:26px 20px; border:4px solid transparent; border-radius:16px;
+  color:#fff; font-size:24px; font-weight:bold; text-decoration:none;
+  cursor:pointer; user-select:none; outline:none;
+}
+.opt:focus, .opt:focus-visible, .opt:hover {
+  border-color:#fff; transform:scale(1.03); box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+.gold { background:linear-gradient(135deg,#b45309,#d97706); }
+.nex  { background:linear-gradient(135deg,#1d4ed8,#2563eb); }
+.sub { font-size:16px; opacity:0.85; display:block; margin-top:6px; font-weight:normal; }
+.disabled { opacity:0.4; pointer-events:none; }
+</style>
 <script>
 if (window.applicationCache && window.applicationCache.status === 0) {
   window.location.replace("cache.html");
@@ -11,30 +29,31 @@ if (window.applicationCache && window.applicationCache.status === 0) {
 </script>
 </head>
 <body>
-<br>
-<h1 style='font-size:30px;text-align:center;color:yellow;'>Inovare Desbloqueio</h1>
-<h1 id=progress style='font-size:22px;text-align:center;color:white;'>Escolha um modo abaixo:</h1><br>
+<h1>Inovare Desbloqueio</h1>
+<p id="progress">Use o D-pad para selecionar e X para ativar</p>
 
-<div style='text-align:center;margin:20px;'>
-<button id='b1' onclick='escolher("goldhen.bin","GoldHEN")' style='background:#d97706;color:white;font-size:22px;padding:20px 40px;margin:10px;border:3px solid white;border-radius:14px;cursor:pointer;'>
-GoldHEN (recomendado)
-</button>
-<br>
-<button id='b2' onclick='escolher("nexhen.bin","nexHEN")' style='background:#2563eb;color:white;font-size:22px;padding:20px 40px;margin:10px;border:3px solid white;border-radius:14px;cursor:pointer;'>
-nexHEN (alternativa)
-</button>
-</div>
+<a id="b1" class="opt gold" href="javascript:escolher('goldhen.bin','GoldHEN')" tabindex="1" autofocus>
+  GoldHEN
+  <span class="sub">Recomendado (completo: PKG, Debug, FTP)</span>
+</a>
+
+<a id="b2" class="opt nex" href="javascript:escolher('nexhen.bin','nexHEN')" tabindex="2">
+  nexHEN
+  <span class="sub">Alternativa mais leve</span>
+</a>
 
 <script>
-var outputConsole = document.getElementById("progress");
+var out = document.getElementById("progress");
+var b1 = document.getElementById("b1");
+var b2 = document.getElementById("b2");
+
 window.log = function (msg, color) {
-  if (color === undefined) color = "#cccccc";
-  outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span><br>';
+  if (color === undefined) color = "#fff";
+  out.innerHTML = '<span style="color:'+color+'">'+msg+'</span>';
 };
 window.logger = window.log;
 window.addEventListener('error', function (event) {
-  var reason = event.error;
-  alert('Erro: ' + (reason ? reason : 'sem detalhes'));
+  alert('Erro: ' + (event.error || 'sem detalhes'));
   return true;
 });
 
@@ -47,25 +66,38 @@ var fwOk = (fwNum >= 11.50 && fwNum <= 12.02) || (fwNum >= 14.00 && fwNum <= 14.
 var fwScript = (fwNum >= 14.00 && fwNum <= 14.02) ? "1400_1402.js" : "1150_1202.js";
 
 if (!isPS4) {
-  outputConsole.innerHTML = "Apenas para PS4 (11.50-12.02 ou 14.00-14.02)";
-  document.getElementById('b1').disabled = true;
-  document.getElementById('b2').disabled = true;
+  window.log("Apenas para PS4 (voce esta no PC/celular). Firmwares aceitos: 11.50-12.02 ou 14.00-14.02.", "#fbbf24");
+  b1.classList.add("disabled"); b2.classList.add("disabled");
 } else if (!fwOk) {
-  outputConsole.innerHTML = "Firmware " + fwVersion + " nao suportado por esta versao.";
-  document.getElementById('b1').disabled = true;
-  document.getElementById('b2').disabled = true;
+  window.log("Firmware " + fwVersion + " nao suportado por esta versao.", "#f87171");
+  b1.classList.add("disabled"); b2.classList.add("disabled");
+} else {
+  // autofocus explicito
+  setTimeout(function(){ try{ b1.focus(); }catch(e){} }, 100);
 }
 
+// atalhos: Enter / Espaco / X (keyCode 13/32) ativa o item focado
+document.addEventListener('keydown', function(e){
+  var k = e.keyCode;
+  if (k===13 || k===32) {
+    var f = document.activeElement;
+    if (f && (f.id==='b1' || f.id==='b2') && !f.classList.contains('disabled')) {
+      e.preventDefault();
+      f.click();
+    }
+  }
+}, true);
+
 function escolher(arq, nome) {
+  if (!fwOk) return;
   window.PAYLOAD_FILE = arq;
   window.PAYLOAD_NAME = nome;
-  outputConsole.innerHTML = "Carregando " + nome + "...";
-  document.getElementById('b1').disabled = true;
-  document.getElementById('b2').disabled = true;
+  b1.classList.add("disabled"); b2.classList.add("disabled");
+  window.log("Carregando " + nome + "... (aguarde ate 60 segundos)", "#facc15");
   var s = document.createElement('script');
   s.src = fwScript;
   s.onerror = function () {
-    outputConsole.innerHTML = "Arquivo nao encontrado. Limpe dados do navegador e abra online.";
+    window.log("Arquivo nao encontrado. Limpe dados do navegador e abra online.", "#f87171");
   };
   document.head.appendChild(s);
 }
