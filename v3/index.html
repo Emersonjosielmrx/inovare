@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Inovare Desbloqueio - Escolha o modo</title>
+<link rel="stylesheet" href="style.css">
+<script>
+if (window.applicationCache && window.applicationCache.status === 0) {
+  window.location.replace("cache.html");
+}
+</script>
+</head>
+<body>
+<br>
+<h1 style='font-size:30px;text-align:center;color:yellow;'>Inovare Desbloqueio</h1>
+<h1 id=progress style='font-size:22px;text-align:center;color:white;'>Escolha um modo abaixo:</h1><br>
+
+<div style='text-align:center;margin:20px;'>
+<button id='b1' onclick='escolher("goldhen.bin","GoldHEN")' style='background:#d97706;color:white;font-size:22px;padding:20px 40px;margin:10px;border:3px solid white;border-radius:14px;cursor:pointer;'>
+GoldHEN (recomendado)
+</button>
+<br>
+<button id='b2' onclick='escolher("nexhen.bin","nexHEN")' style='background:#2563eb;color:white;font-size:22px;padding:20px 40px;margin:10px;border:3px solid white;border-radius:14px;cursor:pointer;'>
+nexHEN (alternativa)
+</button>
+</div>
+
+<script>
+var outputConsole = document.getElementById("progress");
+window.log = function (msg, color) {
+  if (color === undefined) color = "#cccccc";
+  outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span><br>';
+};
+window.logger = window.log;
+window.addEventListener('error', function (event) {
+  var reason = event.error;
+  alert('Erro: ' + (reason ? reason : 'sem detalhes'));
+  return true;
+});
+
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+if (!isPS4) {
+  outputConsole.innerHTML = "Apenas para PS4 com firmware 12.02 ou 12.00";
+  document.getElementById('b1').disabled = true;
+  document.getElementById('b2').disabled = true;
+} else if (!(fwNum >= 11.50 && fwNum <= 12.02)) {
+  outputConsole.innerHTML = "Firmware " + fwVersion + " nao suportado.";
+  document.getElementById('b1').disabled = true;
+  document.getElementById('b2').disabled = true;
+}
+
+function escolher(arq, nome) {
+  window.PAYLOAD_FILE = arq;
+  window.PAYLOAD_NAME = nome;
+  outputConsole.innerHTML = "Carregando " + nome + "...";
+  document.getElementById('b1').disabled = true;
+  document.getElementById('b2').disabled = true;
+  var s = document.createElement('script');
+  s.src = "1150_1202.js";
+  s.onerror = function () {
+    outputConsole.innerHTML = "Arquivo nao encontrado. Limpe dados do navegador e abra online.";
+  };
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+CACHE MANIFEST
+# Inovare v3 - 1796988687
+
+CACHE:
+index.html
+style.css
+1150_1202.js
+1250_13.js
+1302_1352.js
+1400_1402.js
+exploit5.js
+exploit6.js
+exploit7_9.js
+exploit10.js
+worker.js
+rpc_worker.js
+payload.bin
+
+NETWORK:
+*

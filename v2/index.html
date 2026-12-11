@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Inovare Desbloqueio - PS4 12.02</title>
+<link rel="stylesheet" href="style.css">
+<script>
+if (window.applicationCache && window.applicationCache.status === 0) {
+  window.location.replace("cache.html");
+}
+</script>
+</head>
+<body>
+<br>
+<h1 style='text-shadow: 4px 4px 4px black;font-size:30px;text-align:center;color:yellow;'>Inovare Desbloqueio</h1>
+<h1 id=progress style='font-size:25px;text-align:center;color:white;'>Iniciando desbloqueio...</h1><br>
+
+<script>
+var outputConsole = document.getElementById("progress");
+window.log = function (msg, color) {
+  if (color === undefined) color = "#cccccc";
+  outputConsole.innerHTML = '<span style="color:' + color + '">' + msg + '</span><br>';
+};
+window.logger = window.log;
+
+window.addEventListener('error', function (event) {
+  var reason = event.error;
+  var msg = 'Erro inesperado\n';
+  if (reason) { msg += reason + '\n'; }
+  alert(msg);
+  return true;
+});
+
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Unknown";
+var fwNum = parseFloat(fwVersion);
+
+function onScriptError() {
+  progress.innerHTML = "Arquivo nao encontrado. Limpe os dados do navegador e abra online.";
+}
+
+if (!isPS4) {
+  document.addEventListener("DOMContentLoaded", function () {
+    progress.innerHTML = "Apenas para PS4 com firmware 12.02 ou 12.00";
+  });
+} else if (fwNum >= 11.50 && fwNum <= 12.02) {
+  var script = document.createElement('script');
+  script.src = "1150_1202.js";
+  script.onerror = onScriptError;
+  document.head.appendChild(script);
+} else {
+  document.addEventListener("DOMContentLoaded", function () {
+    progress.innerHTML = "Firmware " + fwVersion + " nao suportado. Esta versao funciona em 12.02 ou 12.00.";
+  });
+}
+</script>
+</body>
+</html>
