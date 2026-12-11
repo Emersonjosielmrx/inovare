@@ -43,13 +43,15 @@ var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
+var fwOk = (fwNum >= 11.50 && fwNum <= 12.02) || (fwNum >= 14.00 && fwNum <= 14.02);
+var fwScript = (fwNum >= 14.00 && fwNum <= 14.02) ? "1400_1402.js" : "1150_1202.js";
 
 if (!isPS4) {
-  outputConsole.innerHTML = "Apenas para PS4 com firmware 12.02 ou 12.00";
+  outputConsole.innerHTML = "Apenas para PS4 (11.50-12.02 ou 14.00-14.02)";
   document.getElementById('b1').disabled = true;
   document.getElementById('b2').disabled = true;
-} else if (!(fwNum >= 11.50 && fwNum <= 12.02)) {
-  outputConsole.innerHTML = "Firmware " + fwVersion + " nao suportado.";
+} else if (!fwOk) {
+  outputConsole.innerHTML = "Firmware " + fwVersion + " nao suportado por esta versao.";
   document.getElementById('b1').disabled = true;
   document.getElementById('b2').disabled = true;
 }
@@ -61,7 +63,7 @@ function escolher(arq, nome) {
   document.getElementById('b1').disabled = true;
   document.getElementById('b2').disabled = true;
   var s = document.createElement('script');
-  s.src = "1150_1202.js";
+  s.src = fwScript;
   s.onerror = function () {
     outputConsole.innerHTML = "Arquivo nao encontrado. Limpe dados do navegador e abra online.";
   };
