@@ -1,24 +1,13 @@
-CACHE MANIFEST 
+CACHE MANIFEST
+# Inovare v1 - 1796982884
 
-CACHE: 
+CACHE:
+index.html
 style.css
 1150_1202.js
-1250_13.js
-1302_1352.js
-1400_1402.js
-exploit10.js
-exploit7_9.js
-exploit6.js
-exploit5.js
-index.html
-payload.bin
-rpc_worker.js
 worker.js
+rpc_worker.js
+payload.bin
 
-NETWORK: 
-* 
-
-SETTINGS:  
-prefer-online:  
-
-# 2026-12-10 12:00:00
+NETWORK:
+*
