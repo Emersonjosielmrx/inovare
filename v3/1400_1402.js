@@ -3049,7 +3049,7 @@
       k_sysent_661: 0x110a760,
       k_jmp_rsi: 0x47b31,
 
-      payload: (typeof window !== "undefined" && window.PAYLOAD_FILE) || "payload.bin",
+      payload: "payload.bin",
       k_oid_kern_file: 0x1a2f8a0,
       k_oid_maxfilesperproc: 0x1a2f950,
       k_oid_maxprocperuid: 0x1a3ba88,
@@ -3272,7 +3272,7 @@
 
     kpatch: "1352.bin",
 
-    payload: (typeof window !== "undefined" && window.PAYLOAD_FILE) || "payload.bin",
+    payload: "payload.bin",
     fw_status:
       "state=663-LIVE-on-hardware shares=13.50 (webkit+libkernel) " +
       "kernel_rvas=MEASURED-from-kernel_1352.elf (kdump5 tier1 36MB pass=39/0, " +
@@ -3753,7 +3753,7 @@
           document.body.classList.add("log");
         } catch (e) {}
 
-        state("nao e um navegador PS4 - modo debug", "warn");
+        state("not a PS4 browser - debug mode", "warn");
 
         mark(
           "NONPS4-DEBUG",
@@ -3819,7 +3819,7 @@
       if (SUPPORTED.indexOf(fwKey) < 0) {
         mark("FW-UNSUPPORTED", fwKey + " -- this build has a kernel stage for "
              + SUPPORTED.join(", ") + " only");
-        state("firmware " + fwKey + " nao suportado", "fail");
+        state("firmware " + fwKey + " is not supported", "fail");
         showNotice(
           "This build has a kernel stage for firmware " + SUPPORTED.join(", ") +
           " only. Detected " + fwKey + " - nothing was run.",
@@ -3837,7 +3837,7 @@
       const PRIMITIVE_ONLY = params.get("stop") === "primitive";
 
       if (PRIMITIVE_ONLY) {
-        state("testando primitiva WebKit...", "warn");
+        state("testing WebKit primitive...", "warn");
 
         await new Promise(function (resolve) {
           setTimeout(resolve, 0);
@@ -4010,7 +4010,7 @@
       );
 
 
-      state("executando a primitiva...", "warn");
+      state("running the primitive...", "warn");
       await new Promise((r) => setTimeout(r, 0));
 
       const PRIMITIVE_LOUD = /FAIL|ERROR|THREW|RETRY|ABORT|PASS/i;
