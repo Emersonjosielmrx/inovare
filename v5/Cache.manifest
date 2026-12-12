@@ -1,0 +1,15 @@
+CACHE MANIFEST
+# Inovare v5 - 1797046496
+
+CACHE:
+index.html
+style.css
+1150_1202.js
+1400_1402.js
+worker.js
+rpc_worker.js
+goldhen.bin
+nexhen.bin
+
+NETWORK:
+*

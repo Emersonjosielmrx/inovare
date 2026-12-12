@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Inovare Desbloqueio - Escolha o modo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body { background:#111; color:#fff; font-family:Arial,sans-serif; text-align:center; margin:0; padding:20px; }
+h1 { color:#facc15; font-size:34px; margin:10px 0 8px; }
+#progress { font-size:22px; color:#fff; margin:0 0 18px; min-height:28px; }
+#log { font-size:14px; color:#9ca3af; text-align:left; max-width:760px; margin:0 auto 20px;
+  background:#1f2937; padding:10px 14px; border-radius:10px; min-height:30px;
+  white-space:pre-wrap; word-break:break-word; font-family:monospace;
+  max-height:220px; overflow-y:auto; display:none; }
+.log-show { display:block !important; }
+#erro { display:none; background:#7f1d1d; color:#fff; padding:20px; margin:20px auto; max-width:760px;
+  border-radius:14px; border:3px solid #fff; font-size:18px; text-align:left; }
+#erro h2 { font-size:22px; margin:0 0 10px; color:#fecaca; }
+#erro p  { margin:6px 0; }
+#erro .msg { background:#1f2937; padding:12px; border-radius:8px; font-family:monospace;
+  font-size:16px; color:#fca5a5; margin:10px 0; word-break:break-word; }
+.opt {
+  display:block; width:70%; max-width:600px; margin:18px auto;
+  padding:26px 20px; border:4px solid transparent; border-radius:16px;
+  color:#fff; font-size:24px; font-weight:bold; text-decoration:none;
+  cursor:pointer; user-select:none; outline:none;
+}
+.opt:focus, .opt:focus-visible, .opt:hover {
+  border-color:#fff; transform:scale(1.03); box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+.gold { background:linear-gradient(135deg,#b45309,#d97706); }
+.nex  { background:linear-gradient(135deg,#1d4ed8,#2563eb); }
+.sub { font-size:16px; opacity:0.85; display:block; margin-top:6px; font-weight:normal; }
+.disabled { opacity:0.4; pointer-events:none; }
+.rodape { color:#6b7280; font-size:13px; margin-top:20px; }
+</style>
+<script>
+if (window.applicationCache && window.applicationCache.status === 0) {
+  window.location.replace("cache.html");
+}
+</script>
+</head>
+<body>
+<h1>Inovare Desbloqueio</h1>
+<p id="progress">Use o D-pad para selecionar e X para ativar</p>
+
+<div id="erro">
+  <h2>Deu erro</h2>
+  <p><b>Tire uma foto desta tela inteira</b> e mande para analise.</p>
+  <div class="msg" id="erro-msg">(detalhes do erro apareceram aqui)</div>
+  <p>Depois: feche o navegador, reinicie o PS4 e tente de novo (o erro muitas vezes some na 2a ou 3a tentativa).</p>
+</div>
+
+<div id="log"></div>
+
+<a id="b1" class="opt gold" href="javascript:escolher('goldhen.bin','Modo Completo')" tabindex="1" autofocus>
+  Modo Completo
+  <span class="sub">Recomendado (PKG, Debug, FTP)</span>
+</a>
+
+<a id="b2" class="opt nex" href="javascript:escolher('nexhen.bin','Modo Leve')" tabindex="2">
+  Modo Leve
+  <span class="sub">Alternativa mais leve</span>
+</a>
+
+<p class="rodape">Inovare Desbloqueio - v5</p>
+
+<script>
+var out = document.getElementById("progress");
+var b1 = document.getElementById("b1");
+var b2 = document.getElementById("b2");
+var logBox = document.getElementById("log");
+var erroBox = document.getElementById("erro");
+var erroMsg = document.getElementById("erro-msg");
+var logLinhas = [];
+var tentativaAtiva = false;
+
+function addLog(linha) {
+  var hora = new Date().toLocaleTimeString();
+  logLinhas.push("[" + hora + "] " + linha);
+  // manter os ultimos 40
+  if (logLinhas.length > 40) logLinhas = logLinhas.slice(-40);
+  logBox.textContent = logLinhas.join("\n");
+  logBox.classList.add("log-show");
+  logBox.scrollTop = logBox.scrollHeight;
+}
+
+function mostrarErro(mensagem) {
+  erroMsg.textContent = mensagem || "(sem detalhes)";
+  erroBox.style.display = "block";
+  b1.classList.remove("disabled");
+  b2.classList.remove("disabled");
+  // reabilita para tentar de novo
+  tentativaAtiva = false;
+}
+
+function esconderErro() {
+  erroBox.style.display = "none";
+}
+
+// window.log eh a API que o exploit (1400_1402.js) usa para escrever em #progress.
+// Capturamos tudo e empilhamos no log, alem de refletir no #progress.
+window.log = function (msg, color) {
+  if (color === undefined) color = "#fff";
+  var texto = String(msg == null ? "" : msg);
+  out.innerHTML = '<span style="color:' + color + '">' + texto + '</span>';
+  addLog(texto);
+  // detecta mensagens de erro conhecidas do exploit do Karo
+  var baixo = texto.toLowerCase();
+  if (baixo.indexOf("kernel exploit") >= 0 && baixo.indexOf("not") >= 0) {
+    mostrarErro(texto);
+  } else if (baixo.indexOf("refresh the page") >= 0) {
+    mostrarErro(texto);
+  } else if (baixo.indexOf("failed") >= 0 && tentativaAtiva) {
+    // nao mostra para toda mensagem com "failed", so quando a tentativa estiver ativa
+    mostrarErro(texto);
+  }
+};
+window.logger = window.log;
+
+// capturar erros de JavaScript nao tratados
+window.addEventListener('error', function (event) {
+  var e = event.error;
+  var m = e && e.message ? e.message : String(e || 'erro sem detalhes');
+  addLog("ERRO JS: " + m);
+  mostrarErro("ERRO JS: " + m);
+  return true;
+});
+
+// o exploit 1400_1402.js usa writeMessage(tag, text) por dentro.
+// se existir, intercepta tambem.
+var origWriteMessage = window.writeMessage;
+Object.defineProperty(window, 'writeMessage', {
+  configurable: true,
+  get: function(){ return origWriteMessage; },
+  set: function(v){
+    origWriteMessage = function(tag, text){
+      try { addLog("[" + tag + "] " + text); } catch(e){}
+      if (tag === "RESULT") {
+        if (String(text).indexOf("successful") >= 0) {
+          esconderErro();
+        } else {
+          mostrarErro(String(text));
+        }
+      }
+      return v.apply(this, arguments);
+    };
+  }
+});
+
+var uaFull = navigator.userAgent;
+var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+var isPS4 = match !== null;
+var fwVersion = isPS4 ? match[1] : "Nao detectado";
+var fwNum = parseFloat(fwVersion);
+var fwOk = (fwNum >= 11.50 && fwNum <= 12.02) || (fwNum >= 14.00 && fwNum <= 14.02);
+var fwScript = (fwNum >= 14.00 && fwNum <= 14.02) ? "1400_1402.js" : "1150_1202.js";
+
+addLog("Navegador: " + uaFull.substring(0, 80));
+addLog("PS4 detectado: " + isPS4 + "  firmware: " + fwVersion);
+addLog("Versao aceita: " + fwOk);
+
+if (!isPS4) {
+  window.log("Apenas para PS4 (voce esta no PC/celular).", "#fbbf24");
+  mostrarErro("Esta pagina so funciona no PS4. Firmwares aceitos: 11.50-12.02 ou 14.00-14.02. Detectado: " + uaFull);
+  b1.classList.add("disabled"); b2.classList.add("disabled");
+} else if (!fwOk) {
+  window.log("Firmware " + fwVersion + " nao suportado.", "#f87171");
+  mostrarErro("Seu PS4 esta na versao " + fwVersion + ". Esta pagina suporta 11.50-12.02 e 14.00-14.02.");
+  b1.classList.add("disabled"); b2.classList.add("disabled");
+} else {
+  setTimeout(function(){ try{ b1.focus(); }catch(e){} }, 100);
+}
+
+// atalhos: Enter / Espaco / X (keyCode 13/32) ativa o item focado
+document.addEventListener('keydown', function(e){
+  var k = e.keyCode;
+  if (k===13 || k===32) {
+    var f = document.activeElement;
+    if (f && (f.id==='b1' || f.id==='b2') && !f.classList.contains('disabled')) {
+      e.preventDefault();
+      f.click();
+    }
+  }
+}, true);
+
+function escolher(arq, nome) {
+  if (!fwOk) return;
+  esconderErro();
+  tentativaAtiva = true;
+  window.PAYLOAD_FILE = arq;
+  window.PAYLOAD_NAME = nome;
+  try {
+    sessionStorage.setItem("payload_path", "./" + arq);
+    sessionStorage.setItem("PL_URL", "./" + arq);
+  } catch (e) {}
+  b1.classList.add("disabled"); b2.classList.add("disabled");
+  addLog("Iniciando " + nome + " (" + arq + ") com " + fwScript);
+  window.log("Carregando " + nome + "... (aguarde ate 60 segundos)", "#facc15");
+  var s = document.createElement('script');
+  s.src = fwScript;
+  s.onerror = function () {
+    window.log("Arquivo " + fwScript + " nao encontrado. Limpe dados do navegador.", "#f87171");
+    mostrarErro("Arquivo " + fwScript + " nao foi encontrado. Limpe os dados do navegador do PS4 e abra o link de novo.");
+  };
+  document.head.appendChild(s);
+}
+</script>
+</body>
+</html>
