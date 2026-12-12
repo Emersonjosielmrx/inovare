@@ -78,7 +78,6 @@ var tentativaAtiva = false;
 function addLog(linha) {
   var hora = new Date().toLocaleTimeString();
   logLinhas.push("[" + hora + "] " + linha);
-  // manter os ultimos 40
   if (logLinhas.length > 40) logLinhas = logLinhas.slice(-40);
   logBox.textContent = logLinhas.join("\n");
   logBox.classList.add("log-show");
@@ -90,7 +89,6 @@ function mostrarErro(mensagem) {
   erroBox.style.display = "block";
   b1.classList.remove("disabled");
   b2.classList.remove("disabled");
-  // reabilita para tentar de novo
   tentativaAtiva = false;
 }
 
@@ -98,27 +96,24 @@ function esconderErro() {
   erroBox.style.display = "none";
 }
 
-// window.log eh a API que o exploit (1400_1402.js) usa para escrever em #progress.
-// Capturamos tudo e empilhamos no log, alem de refletir no #progress.
 window.log = function (msg, color) {
   if (color === undefined) color = "#fff";
   var texto = String(msg == null ? "" : msg);
   out.innerHTML = '<span style="color:' + color + '">' + texto + '</span>';
   addLog(texto);
-  // detecta mensagens de erro conhecidas do exploit do Karo
   var baixo = texto.toLowerCase();
   if (baixo.indexOf("kernel exploit") >= 0 && baixo.indexOf("not") >= 0) {
     mostrarErro(texto);
   } else if (baixo.indexOf("refresh the page") >= 0) {
     mostrarErro(texto);
+  } else if (baixo.indexOf("content not found") >= 0) {
+    mostrarErro("Arquivo nao encontrado. Limpe os dados do navegador e abra de novo.");
   } else if (baixo.indexOf("failed") >= 0 && tentativaAtiva) {
-    // nao mostra para toda mensagem com "failed", so quando a tentativa estiver ativa
     mostrarErro(texto);
   }
 };
 window.logger = window.log;
 
-// capturar erros de JavaScript nao tratados
 window.addEventListener('error', function (event) {
   var e = event.error;
   var m = e && e.message ? e.message : String(e || 'erro sem detalhes');
@@ -127,8 +122,6 @@ window.addEventListener('error', function (event) {
   return true;
 });
 
-// o exploit 1400_1402.js usa writeMessage(tag, text) por dentro.
-// se existir, intercepta tambem.
 var origWriteMessage = window.writeMessage;
 Object.defineProperty(window, 'writeMessage', {
   configurable: true,
@@ -153,26 +146,39 @@ var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
 var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Nao detectado";
 var fwNum = parseFloat(fwVersion);
-var fwOk = (fwNum >= 11.50 && fwNum <= 12.02) || (fwNum >= 14.00 && fwNum <= 14.02);
-var fwScript = (fwNum >= 14.00 && fwNum <= 14.02) ? "1400_1402.js" : "1150_1202.js";
+
+// Mapa firmware -> arquivo de exploit + funcao a chamar (null = o script roda sozinho)
+function escolherExploit(fw) {
+  if (fw === 5.05 || fw === 5.07)           return { src:"exploit5.js",   fn:"exploit" };
+  if (fw === 6.72)                          return { src:"exploit6.js",   fn:"jailbreak672" };
+  if (fw >= 7.00 && fw <= 9.60)             return { src:"exploit7_9.js", fn:"doJailBreak" };
+  if (fw >= 10.00 && fw <= 11.02)           return { src:"exploit10.js",  fn:"doJb", delay:1000 };
+  if (fw >= 11.50 && fw <= 12.02)           return { src:"1150_1202.js",  fn:null };
+  if (fw >= 12.50 && fw <= 13.00)           return { src:"1250_13.js",    fn:null };
+  if (fw >= 13.02 && fw <= 13.52)           return { src:"1302_1352.js",  fn:null };
+  if (fw >= 14.00 && fw <= 14.02)           return { src:"1400_1402.js",  fn:null };
+  return null;
+}
+
+var exploit = escolherExploit(fwNum);
+var fwOk = isPS4 && exploit !== null;
 
 addLog("Navegador: " + uaFull.substring(0, 80));
 addLog("PS4 detectado: " + isPS4 + "  firmware: " + fwVersion);
-addLog("Versao aceita: " + fwOk);
+addLog("Versao aceita: " + fwOk + (exploit ? "  (usa " + exploit.src + ")" : ""));
 
 if (!isPS4) {
   window.log("Apenas para PS4 (voce esta no PC/celular).", "#fbbf24");
-  mostrarErro("Esta pagina so funciona no PS4. Firmwares aceitos: 11.50-12.02 ou 14.00-14.02. Detectado: " + uaFull);
+  mostrarErro("Esta pagina so funciona no PS4. Firmwares aceitos: 5.05, 5.07, 6.72, 7.00 a 9.60, 10.00 a 11.02, 11.50 a 12.02, 12.50 a 13.00, 13.02 a 13.52, 14.00 a 14.02. Detectado: " + uaFull);
   b1.classList.add("disabled"); b2.classList.add("disabled");
 } else if (!fwOk) {
   window.log("Firmware " + fwVersion + " nao suportado.", "#f87171");
-  mostrarErro("Seu PS4 esta na versao " + fwVersion + ". Esta pagina suporta 11.50-12.02 e 14.00-14.02.");
+  mostrarErro("Seu PS4 esta na versao " + fwVersion + ". Firmwares aceitos: 5.05, 5.07, 6.72, 7.00 a 9.60, 10.00 a 11.02, 11.50 a 12.02, 12.50 a 13.00, 13.02 a 13.52, 14.00 a 14.02.");
   b1.classList.add("disabled"); b2.classList.add("disabled");
 } else {
   setTimeout(function(){ try{ b1.focus(); }catch(e){} }, 100);
 }
 
-// atalhos: Enter / Espaco / X (keyCode 13/32) ativa o item focado
 document.addEventListener('keydown', function(e){
   var k = e.keyCode;
   if (k===13 || k===32) {
@@ -190,18 +196,44 @@ function escolher(arq, nome) {
   tentativaAtiva = true;
   window.PAYLOAD_FILE = arq;
   window.PAYLOAD_NAME = nome;
+  // alguns exploits leem o payload destas variaveis/sessionStorage
+  window.PLfile = arq;
   try {
     sessionStorage.setItem("payload_path", "./" + arq);
     sessionStorage.setItem("PL_URL", "./" + arq);
   } catch (e) {}
   b1.classList.add("disabled"); b2.classList.add("disabled");
-  addLog("Iniciando " + nome + " (" + arq + ") com " + fwScript);
+  addLog("Iniciando " + nome + " (" + arq + ") com " + exploit.src);
   window.log("Carregando " + nome + "... (aguarde ate 60 segundos)", "#facc15");
+
   var s = document.createElement('script');
-  s.src = fwScript;
+  s.src = exploit.src;
   s.onerror = function () {
-    window.log("Arquivo " + fwScript + " nao encontrado. Limpe dados do navegador.", "#f87171");
-    mostrarErro("Arquivo " + fwScript + " nao foi encontrado. Limpe os dados do navegador do PS4 e abra o link de novo.");
+    window.log("Arquivo " + exploit.src + " nao encontrado.", "#f87171");
+    mostrarErro("Arquivo " + exploit.src + " nao foi encontrado. Limpe os dados do navegador do PS4 e abra o link de novo.");
+  };
+  s.onload = function () {
+    addLog(exploit.src + " carregou");
+    if (exploit.fn) {
+      // alguns exploits precisam ser chamados manualmente
+      var chamar = function () {
+        try {
+          if (typeof window[exploit.fn] === "function") {
+            addLog("chamando " + exploit.fn + "()");
+            window[exploit.fn]();
+          } else {
+            addLog("funcao " + exploit.fn + " nao encontrada no exploit");
+            mostrarErro("O exploit " + exploit.src + " nao expos a funcao " + exploit.fn + ". Pode ser incompatibilidade de versao.");
+          }
+        } catch (err) {
+          addLog("erro ao chamar " + exploit.fn + ": " + err);
+          window.log("Erro no exploit: " + err, "#f87171");
+          mostrarErro("Erro ao iniciar o exploit (" + exploit.src + "): " + err);
+        }
+      };
+      if (exploit.delay) setTimeout(chamar, exploit.delay);
+      else chamar();
+    }
   };
   document.head.appendChild(s);
 }
