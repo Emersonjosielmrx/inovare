@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inovare Store - PS4</title>
+<style>
+* { box-sizing: border-box; }
+body { background:#0a0a0a; color:#e5e7eb; font-family:Arial,sans-serif; margin:0; padding:0; }
+header { background:#111; padding:16px 20px; border-bottom:2px solid #facc15; position:sticky; top:0; z-index:10; }
+h1 { color:#facc15; margin:0 0 8px; font-size:24px; }
+.sub { color:#9ca3af; font-size:13px; }
+.sub a { color:#60a5fa; text-decoration:none; }
+.controles { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.controles input, .controles select { background:#1f2937; color:#fff; border:2px solid #374151;
+  border-radius:8px; padding:10px 14px; font-size:16px; outline:none; }
+.controles input:focus, .controles select:focus { border-color:#facc15; }
+#busca { flex:1; min-width:200px; }
+#status { text-align:center; padding:40px 20px; color:#9ca3af; font-size:16px; }
+#grade { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  gap:16px; padding:20px; }
+.card { background:#1f2937; border-radius:12px; overflow:hidden; display:flex; flex-direction:column;
+  cursor:pointer; transition:transform 0.15s, box-shadow 0.15s; border:2px solid transparent; }
+.card:focus, .card:hover { transform:translateY(-3px); border-color:#facc15;
+  box-shadow:0 8px 20px rgba(250,204,21,0.3); outline:none; }
+.card img { width:100%; aspect-ratio:3/4; object-fit:cover; background:#111;
+  display:block; }
+.card .info { padding:10px 12px; flex:1; display:flex; flex-direction:column; }
+.card .nome { font-size:14px; font-weight:bold; color:#fff; line-height:1.3;
+  margin-bottom:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; }
+.card .meta { font-size:11px; color:#9ca3af; line-height:1.4; }
+.card .tipo { display:inline-block; padding:2px 6px; border-radius:4px; font-size:10px;
+  font-weight:bold; text-transform:uppercase; margin-right:4px; }
+.tipo-game { background:#065f46; color:#6ee7b7; }
+.tipo-update { background:#5b21b6; color:#c4b5fd; }
+.tipo-dlc { background:#9f1239; color:#fda4af; }
+.paginacao { text-align:center; padding:20px; display:flex; justify-content:center; gap:10px; }
+.paginacao button { background:#1f2937; color:#fff; border:2px solid #374151; border-radius:8px;
+  padding:10px 16px; font-size:14px; cursor:pointer; }
+.paginacao button:hover:not(:disabled) { border-color:#facc15; }
+.paginacao button:disabled { opacity:0.4; cursor:not-allowed; }
+#detalhe { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:20;
+  overflow-y:auto; padding:20px; }
+#detalhe .box { max-width:700px; margin:40px auto; background:#111; border:2px solid #facc15;
+  border-radius:16px; padding:24px; }
+#detalhe .fechar { float:right; background:#7f1d1d; color:#fff; border:none; border-radius:8px;
+  padding:8px 14px; font-size:16px; cursor:pointer; }
+#detalhe h2 { color:#facc15; margin:0 0 12px; }
+#detalhe .campo { margin:8px 0; font-size:15px; }
+#detalhe .campo b { color:#9ca3af; min-width:120px; display:inline-block; }
+#detalhe .download { display:block; background:#2563eb; color:#fff; padding:14px;
+  text-align:center; border-radius:10px; font-weight:bold; text-decoration:none;
+  margin-top:16px; font-size:16px; }
+#detalhe .download:hover { background:#1d4ed8; }
+#detalhe .capa { width:100%; max-height:400px; object-fit:contain; border-radius:8px; margin:10px 0; }
+.rodape { text-align:center; padding:30px 20px; color:#6b7280; font-size:13px;
+  border-top:1px solid #1f2937; margin-top:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inovare Store</h1>
+  <p class="sub">PKGs para PS4 jailbroken &middot; cat&aacute;logo de <a href="https://www.superpsx.com" target="_blank">SuperPSX</a> &middot; <span id="total">carregando...</span></p>
+  <div class="controles">
+    <input id="busca" type="search" placeholder="Buscar jogo pelo nome ou CUSA..." autofocus>
+    <select id="filtroTipo">
+      <option value="">Todos</option>
+      <option value="game">Jogos</option>
+      <option value="update">Updates</option>
+      <option value="dlc">DLC</option>
+    </select>
+    <select id="filtroFw">
+      <option value="">Qualquer firmware</option>
+      <option value="5">Fw 5.05+</option>
+      <option value="7">Fw 7.00+</option>
+      <option value="9">Fw 9.00+</option>
+      <option value="11">Fw 11.00+</option>
+    </select>
+    <select id="filtroServidor">
+      <option value="games">VikingFile (principal)</option>
+      <option value="akirabox">AkiraBox</option>
+      <option value="1fichier">1Fichier</option>
+      <option value="other_servers">Outros servidores</option>
+    </select>
+  </div>
+</header>
+
+<div id="status">Carregando cat&aacute;logo...</div>
+<div id="grade" style="display:none"></div>
+<div class="paginacao" id="paginacao" style="display:none">
+  <button id="btnAnterior">Anterior</button>
+  <span id="pagInfo" style="padding:10px 0;color:#9ca3af;"></span>
+  <button id="btnProxima">Pr&oacute;xima</button>
+</div>
+
+<div id="detalhe">
+  <div class="box">
+    <button class="fechar" onclick="fecharDetalhe()">Fechar</button>
+    <h2 id="dName"></h2>
+    <img id="dCapa" class="capa" alt="" onerror="this.style.display='none'">
+    <div class="campo"><b>Tipo:</b> <span id="dTipo"></span></div>
+    <div class="campo"><b>Vers&atilde;o:</b> <span id="dVersao"></span></div>
+    <div class="campo"><b>Firmware m&iacute;nimo:</b> <span id="dFw"></span></div>
+    <div class="campo"><b>Tamanho:</b> <span id="dTamanho"></span></div>
+    <div class="campo"><b>Regi&atilde;o:</b> <span id="dRegiao"></span></div>
+    <div class="campo"><b>CUSA:</b> <span id="dCusa"></span></div>
+    <div class="campo"><b>Lan&ccedil;amento:</b> <span id="dRelease"></span></div>
+    <div class="campo"><b>Servidor:</b> <span id="dServidor"></span></div>
+    <a id="dDownload" class="download" href="" target="_blank">Baixar PKG</a>
+    <p style="color:#9ca3af;font-size:13px;margin-top:14px;">
+      Depois de baixar, instale no PS4 pelo nexHEN (Modo Leve PT-BR) em <b>Instalar Pacote</b>.<br>
+      <b>Firmware do PS4 precisa ser igual ou maior que o m&iacute;nimo.</b> O seu: verifique nas Configura&ccedil;&otilde;es do PS4.
+    </p>
+  </div>
+</div>
+
+<div class="rodape">
+  Inovare Store &bull; Cat&aacute;logo cortesia <a href="https://www.superpsx.com" target="_blank" style="color:#60a5fa">SuperPSX.com</a> (via <a href="https://github.com/tutw/SuperPSX-PS4" target="_blank" style="color:#60a5fa">tutw/SuperPSX-PS4</a>)<br>
+  Suporte: Emerson Dev &bull; WhatsApp 91 98469-8653 &bull; Pix 91 98407-4247
+</div>
+
+<script>
+const BASE = "https://raw.githubusercontent.com/tutw/SuperPSX-PS4/main/";
+const POR_PAGINA = 48;
+let catalogo = {};   // objeto url -> dados
+let filtrado = [];   // array de [url, dados]
+let pagina = 0;
+let servidorAtual = "games";
+
+const status = document.getElementById("status");
+const grade = document.getElementById("grade");
+const pagBox = document.getElementById("paginacao");
+const total = document.getElementById("total");
+
+async function carregar(servidor) {
+  servidorAtual = servidor;
+  status.style.display = "block";
+  status.textContent = "Carregando catálogo (" + servidor + ")...";
+  grade.style.display = "none";
+  pagBox.style.display = "none";
+  try {
+    const r = await fetch(BASE + servidor + ".json", { cache: "default" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    catalogo = await r.json();
+    total.textContent = Object.keys(catalogo).length + " itens no catálogo";
+    status.style.display = "none";
+    aplicarFiltros();
+  } catch (e) {
+    status.innerHTML = "Erro ao carregar: " + e.message + "<br>Tente outro servidor no filtro acima.";
+  }
+}
+
+function aplicarFiltros() {
+  const q = document.getElementById("busca").value.trim().toLowerCase();
+  const tipo = document.getElementById("filtroTipo").value;
+  const fw = document.getElementById("filtroFw").value;
+  pagina = 0;
+  filtrado = Object.entries(catalogo).filter(([url, d]) => {
+    if (q && !((d.name || "").toLowerCase().includes(q) ||
+               (d.cusa || "").toLowerCase().includes(q))) return false;
+    if (tipo && d.type !== tipo) return false;
+    if (fw) {
+      const m = (d.min_fw || "").match(/(\d+\.?\d*)/);
+      const nFw = m ? parseFloat(m[1]) : 0;
+      if (nFw > parseFloat(fw)) return false;
+    }
+    return true;
+  });
+  renderizar();
+}
+
+function renderizar() {
+  grade.innerHTML = "";
+  const ini = pagina * POR_PAGINA;
+  const fim = Math.min(ini + POR_PAGINA, filtrado.length);
+  if (!filtrado.length) {
+    status.style.display = "block";
+    status.textContent = "Nenhum resultado para esta busca.";
+    grade.style.display = "none";
+    pagBox.style.display = "none";
+    return;
+  }
+  status.style.display = "none";
+  grade.style.display = "grid";
+  for (let i = ini; i < fim; i++) {
+    const [url, d] = filtrado[i];
+    const card = document.createElement("div");
+    card.className = "card";
+    card.tabIndex = 0;
+    const capa = d.cover_url || "";
+    const tipoClass = "tipo-" + (d.type || "game");
+    card.innerHTML =
+      '<img loading="lazy" src="' + capa + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+      '<div class="info">' +
+        '<div class="nome">' + escapar(d.name || "(sem nome)") + '</div>' +
+        '<div class="meta">' +
+          '<span class="tipo ' + tipoClass + '">' + (d.type || "?") + '</span>' +
+          (d.region ? d.region + ' &middot; ' : '') +
+          (d.size || '?') +
+          (d.min_fw ? ' &middot; fw ' + d.min_fw : '') +
+        '</div>' +
+      '</div>';
+    card.addEventListener("click", () => abrirDetalhe(url, d));
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirDetalhe(url, d); }
+    });
+    grade.appendChild(card);
+  }
+  pagBox.style.display = "flex";
+  document.getElementById("pagInfo").textContent =
+    "Página " + (pagina + 1) + " de " + Math.ceil(filtrado.length / POR_PAGINA) +
+    " (" + filtrado.length + " itens)";
+  document.getElementById("btnAnterior").disabled = pagina === 0;
+  document.getElementById("btnProxima").disabled = fim >= filtrado.length;
+  window.scrollTo(0, 0);
+}
+
+function abrirDetalhe(url, d) {
+  document.getElementById("dName").textContent = d.name || "(sem nome)";
+  document.getElementById("dCapa").src = d.cover_url || "";
+  document.getElementById("dCapa").style.display = d.cover_url ? "block" : "none";
+  document.getElementById("dTipo").textContent = d.type || "?";
+  document.getElementById("dVersao").textContent = d.version || "?";
+  document.getElementById("dFw").textContent = d.min_fw || "?";
+  document.getElementById("dTamanho").textContent = d.size || "?";
+  document.getElementById("dRegiao").textContent = d.region || "?";
+  document.getElementById("dCusa").textContent = d.cusa || "?";
+  document.getElementById("dRelease").textContent = d.release || "?";
+  document.getElementById("dServidor").textContent = servidorAtual;
+  document.getElementById("dDownload").href = url;
+  document.getElementById("detalhe").style.display = "block";
+  document.body.style.overflow = "hidden";
+}
+
+function fecharDetalhe() {
+  document.getElementById("detalhe").style.display = "none";
+  document.body.style.overflow = "";
+}
+
+function escapar(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+// eventos
+document.getElementById("busca").addEventListener("input", aplicarFiltros);
+document.getElementById("filtroTipo").addEventListener("change", aplicarFiltros);
+document.getElementById("filtroFw").addEventListener("change", aplicarFiltros);
+document.getElementById("filtroServidor").addEventListener("change", (e) => carregar(e.target.value));
+document.getElementById("btnAnterior").addEventListener("click", () => { pagina--; renderizar(); });
+document.getElementById("btnProxima").addEventListener("click", () => { pagina++; renderizar(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fecharDetalhe();
+});
+
+// iniciar
+carregar("games");
+</script>
+</body>
+</html>
