@@ -1,262 +1,396 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inovare Store - PS4</title>
+<title>Inovare Store â€” Jogos PS4 PKG</title>
+<meta name="description" content="CatÃ¡logo de jogos, updates e DLCs PS4 em PKG. Inovare Desbloqueio.">
 <style>
-* { box-sizing: border-box; }
-body { background:#0a0a0a; color:#e5e7eb; font-family:Arial,sans-serif; margin:0; padding:0; }
-header { background:#111; padding:16px 20px; border-bottom:2px solid #facc15; position:sticky; top:0; z-index:10; }
-h1 { color:#facc15; margin:0 0 8px; font-size:24px; }
-.sub { color:#9ca3af; font-size:13px; }
-.sub a { color:#60a5fa; text-decoration:none; }
-.controles { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-.controles input, .controles select { background:#1f2937; color:#fff; border:2px solid #374151;
-  border-radius:8px; padding:10px 14px; font-size:16px; outline:none; }
-.controles input:focus, .controles select:focus { border-color:#facc15; }
-#busca { flex:1; min-width:200px; }
-#status { text-align:center; padding:40px 20px; color:#9ca3af; font-size:16px; }
-#grade { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
-  gap:16px; padding:20px; }
-.card { background:#1f2937; border-radius:12px; overflow:hidden; display:flex; flex-direction:column;
-  cursor:pointer; transition:transform 0.15s, box-shadow 0.15s; border:2px solid transparent; }
-.card:focus, .card:hover { transform:translateY(-3px); border-color:#facc15;
-  box-shadow:0 8px 20px rgba(250,204,21,0.3); outline:none; }
-.card img { width:100%; aspect-ratio:3/4; object-fit:cover; background:#111;
-  display:block; }
-.card .info { padding:10px 12px; flex:1; display:flex; flex-direction:column; }
-.card .nome { font-size:14px; font-weight:bold; color:#fff; line-height:1.3;
-  margin-bottom:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
-  overflow:hidden; }
-.card .meta { font-size:11px; color:#9ca3af; line-height:1.4; }
-.card .tipo { display:inline-block; padding:2px 6px; border-radius:4px; font-size:10px;
-  font-weight:bold; text-transform:uppercase; margin-right:4px; }
-.tipo-game { background:#065f46; color:#6ee7b7; }
-.tipo-update { background:#5b21b6; color:#c4b5fd; }
-.tipo-dlc { background:#9f1239; color:#fda4af; }
-.paginacao { text-align:center; padding:20px; display:flex; justify-content:center; gap:10px; }
-.paginacao button { background:#1f2937; color:#fff; border:2px solid #374151; border-radius:8px;
-  padding:10px 16px; font-size:14px; cursor:pointer; }
-.paginacao button:hover:not(:disabled) { border-color:#facc15; }
-.paginacao button:disabled { opacity:0.4; cursor:not-allowed; }
-#detalhe { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:20;
-  overflow-y:auto; padding:20px; }
-#detalhe .box { max-width:700px; margin:40px auto; background:#111; border:2px solid #facc15;
-  border-radius:16px; padding:24px; }
-#detalhe .fechar { float:right; background:#7f1d1d; color:#fff; border:none; border-radius:8px;
-  padding:8px 14px; font-size:16px; cursor:pointer; }
-#detalhe h2 { color:#facc15; margin:0 0 12px; }
-#detalhe .campo { margin:8px 0; font-size:15px; }
-#detalhe .campo b { color:#9ca3af; min-width:120px; display:inline-block; }
-#detalhe .download { display:block; background:#2563eb; color:#fff; padding:14px;
-  text-align:center; border-radius:10px; font-weight:bold; text-decoration:none;
-  margin-top:16px; font-size:16px; }
-#detalhe .download:hover { background:#1d4ed8; }
-#detalhe .capa { width:100%; max-height:400px; object-fit:contain; border-radius:8px; margin:10px 0; }
-.rodape { text-align:center; padding:30px 20px; color:#6b7280; font-size:13px;
-  border-top:1px solid #1f2937; margin-top:20px; }
+:root{
+  --accent:#4e7dff; --accent2:#ff7043; --amber:#eeee22;
+  --bg:#0e0f12; --bg2:#15171c; --card:#1b1e25; --line:#262a33;
+  --txt:#f2f4f8; --dim:#9aa3b2; --head:#111113;
+  --radius:14px; --shadow:0 6px 22px rgba(0,0,0,.45);
+}
+html.light{
+  --bg:#f7f7f7; --bg2:#fcfcfc; --card:#fff; --line:#e6e8ec;
+  --txt:#15171c; --dim:#5a6372; --head:#111113;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;background:var(--head);border-bottom:1px solid rgba(255,255,255,.06);transition:box-shadow .2s}
+.hdr.is-scrolled{box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.hdr-in{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:#fff;letter-spacing:.3px}
+.logo b{color:var(--accent)}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+.nav{display:flex;gap:4px;margin-left:8px}
+.nav a{color:#cdd3de;padding:8px 12px;border-radius:9px;font-size:14px;font-weight:600}
+.nav a:hover,.nav a.on{background:rgba(255,255,255,.08);color:#fff}
+.search{margin-left:auto;display:flex;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:0 10px;min-width:220px;flex:0 1 420px}
+.search input{background:transparent;border:0;outline:0;color:#fff;padding:11px 8px;width:100%;font-size:14px}
+.search svg{opacity:.6}
+.modebtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#cdd3de;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.modebtn:hover{color:#fff}
+.burger{display:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#fff;width:40px;height:40px;border-radius:11px}
+
+/* HERO */
+.hero{position:relative;max-width:1320px;margin:22px auto 0;padding:0 18px}
+.hero-stage{position:relative;height:360px;border-radius:18px;overflow:hidden;background:var(--card)}
+.hero-bg{position:absolute;inset:0;opacity:0;transition:opacity .6s;background-size:cover;background-position:center;transform:scale(1.05)}
+.hero-bg.is-on{opacity:1}
+.hero-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,9,12,.92) 0%,rgba(8,9,12,.65) 42%,rgba(8,9,12,.15) 100%)}
+.slide{position:absolute;z-index:2;left:0;top:0;height:100%;max-width:560px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateY(10px);transition:all .5s}
+.slide.is-on{opacity:1;transform:none}
+.slide .tag{align-self:flex-start;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:7px;text-transform:uppercase}
+.slide h2{margin:0;font-size:34px;line-height:1.1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.slide p{margin:0;color:#d6dbe4;font-size:14px}
+.slide .cta{align-self:flex-start;margin-top:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;padding:12px 22px;border:0;border-radius:11px;font-size:15px}
+.thumbs{display:flex;gap:10px;margin:14px 2px 0;overflow-x:auto;padding-bottom:4px}
+.thumb{position:relative;flex:0 0 auto;width:120px;border-radius:11px;overflow:hidden;border:2px solid transparent;background:var(--card);opacity:.6;transition:.2s}
+.thumb.is-on{opacity:1;border-color:var(--accent)}
+.thumb img{width:100%;height:68px;object-fit:cover}
+.thumb .tp{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
+
+/* SHELF */
+.wrap{max-width:1320px;margin:0 auto;padding:0 18px}
+.shelf{margin:34px 0 0}
+.shelf-h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.shelf-h h3{margin:0;font-size:20px;font-weight:800}
+.shelf-h .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
+.shelf-h .arrows{margin-left:auto;display:flex;gap:8px}
+.arrow{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);display:flex;align-items:center;justify-content:center}
+.arrow:disabled{opacity:.35;cursor:default}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track .card{flex:0 0 172px}
+
+/* CARD */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:18px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .18s,box-shadow .18s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.cover{position:relative;aspect-ratio:3/4;background:#0a0b0e;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .cover img{transform:scale(1.06)}
+.cover .ptype{position:absolute;top:8px;left:8px;font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 8px;border-radius:6px;color:#fff;backdrop-filter:blur(4px)}
+.pt-game{background:rgba(78,125,255,.92)}
+.pt-update{background:rgba(255,112,67,.92)}
+.pt-dlc{background:rgba(190,120,255,.92)}
+.cover .reg{position:absolute;top:8px;right:8px;font-size:10px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;padding:4px 7px;border-radius:6px}
+.c-body{padding:10px 11px 12px}
+.c-name{font-size:13.5px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.c-meta{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--dim)}
+.c-meta span{background:var(--bg2);padding:3px 7px;border-radius:6px}
+
+/* FILTER BAR */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 4px}
+.filters h1{font-size:24px;margin:0 14px 0 0;font-weight:800}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:9px 13px;border-radius:10px;font-size:13px;font-weight:600}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select.chip{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239aa3b2' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.count{margin-left:auto;color:var(--dim);font-size:13px}
+
+/* PAGER */
+.pager{display:flex;justify-content:center;gap:8px;margin:10px 0 50px;flex-wrap:wrap}
+.pager button{background:var(--card);border:1px solid var(--line);color:var(--txt);width:40px;height:40px;border-radius:10px;font-weight:700}
+.pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pager button:disabled{opacity:.4}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.modal.on{display:flex}
+.sheet{background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:720px;width:100%;max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+.sheet-top{display:flex;gap:18px;padding:22px;border-bottom:1px solid var(--line)}
+.sheet-top img{width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#0a0b0e}
+.sheet-top h2{margin:0 0 6px;font-size:22px}
+.sheet-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sheet-meta span{background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:8px;font-size:12px;color:var(--dim)}
+.dls{padding:18px 22px 24px}
+.dls h4{margin:0 0 12px;font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.dl{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px}
+.dl .dn{font-weight:700;font-size:14px}
+.dl .ds{font-size:12px;color:var(--dim);margin-top:2px}
+.dl a{margin-left:auto;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;font-size:13px;white-space:nowrap}
+.xbtn{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.5);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:20px}
+
+/* STATE */
+.note{text-align:center;color:var(--dim);padding:60px 20px;font-size:15px}
+.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 16px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 18px;text-align:center;color:var(--dim);font-size:13px}
+footer b{color:var(--accent)}
+
+@media(max-width:860px){
+  .nav{display:none}
+  .burger{display:flex;align-items:center;justify-content:center}
+  .search{flex:1 1 auto;min-width:0}
+  .hero-stage{height:300px}
+  .slide{padding:26px}
+  .slide h2{font-size:26px}
+  .sheet-top{flex-direction:column}
+  .sheet-top img{width:120px}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Inovare Store</h1>
-  <p class="sub">PKGs para PS4 jailbroken &middot; cat&aacute;logo de <a href="https://www.superpsx.com" target="_blank">SuperPSX</a> &middot; <span id="total">carregando...</span></p>
-  <div class="controles">
-    <input id="busca" type="search" placeholder="Buscar jogo pelo nome ou CUSA..." autofocus>
-    <select id="filtroTipo">
-      <option value="">Todos</option>
-      <option value="game">Jogos</option>
-      <option value="update">Updates</option>
-      <option value="dlc">DLC</option>
-    </select>
-    <select id="filtroFw">
-      <option value="">Qualquer firmware</option>
-      <option value="5">Fw 5.05+</option>
-      <option value="7">Fw 7.00+</option>
-      <option value="9">Fw 9.00+</option>
-      <option value="11">Fw 11.00+</option>
-    </select>
-    <select id="filtroServidor">
-      <option value="games">VikingFile (principal)</option>
-      <option value="akirabox">AkiraBox</option>
-      <option value="1fichier">1Fichier</option>
-      <option value="other_servers">Outros servidores</option>
-    </select>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#"><span class="dot"></span>Inovare <b>Store</b></a>
+    <nav class="nav">
+      <a href="#" data-f="all" class="on">InÃ­cio</a>
+      <a href="#" data-f="game">Jogos</a>
+      <a href="#" data-f="update">Updates</a>
+      <a href="#" data-f="dlc">DLCs</a>
+    </nav>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input id="q" type="search" placeholder="Buscar jogo, CUSA...">
+    </label>
+    <button class="modebtn" id="mode" title="Alternar tema">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="burger" id="burger">â˜°</button>
   </div>
 </header>
 
-<div id="status">Carregando cat&aacute;logo...</div>
-<div id="grade" style="display:none"></div>
-<div class="paginacao" id="paginacao" style="display:none">
-  <button id="btnAnterior">Anterior</button>
-  <span id="pagInfo" style="padding:10px 0;color:#9ca3af;"></span>
-  <button id="btnProxima">Pr&oacute;xima</button>
-</div>
+<section class="hero" id="hero" hidden>
+  <div class="hero-stage" id="heroStage"></div>
+  <div class="thumbs" id="thumbs"></div>
+</section>
 
-<div id="detalhe">
-  <div class="box">
-    <button class="fechar" onclick="fecharDetalhe()">Fechar</button>
-    <h2 id="dName"></h2>
-    <img id="dCapa" class="capa" alt="" onerror="this.style.display='none'">
-    <div class="campo"><b>Tipo:</b> <span id="dTipo"></span></div>
-    <div class="campo"><b>Vers&atilde;o:</b> <span id="dVersao"></span></div>
-    <div class="campo"><b>Firmware m&iacute;nimo:</b> <span id="dFw"></span></div>
-    <div class="campo"><b>Tamanho:</b> <span id="dTamanho"></span></div>
-    <div class="campo"><b>Regi&atilde;o:</b> <span id="dRegiao"></span></div>
-    <div class="campo"><b>CUSA:</b> <span id="dCusa"></span></div>
-    <div class="campo"><b>Lan&ccedil;amento:</b> <span id="dRelease"></span></div>
-    <div class="campo"><b>Servidor:</b> <span id="dServidor"></span></div>
-    <a id="dDownload" class="download" href="" target="_blank">Baixar PKG</a>
-    <p style="color:#9ca3af;font-size:13px;margin-top:14px;">
-      Depois de baixar, instale no PS4 pelo nexHEN (Modo Leve PT-BR) em <b>Instalar Pacote</b>.<br>
-      <b>Firmware do PS4 precisa ser igual ou maior que o m&iacute;nimo.</b> O seu: verifique nas Configura&ccedil;&otilde;es do PS4.
-    </p>
+<main class="wrap">
+  <div id="shelves"></div>
+
+  <div class="filters">
+    <h1 id="title">CatÃ¡logo</h1>
+    <select class="chip" id="fType">
+      <option value="all">Todos os tipos</option>
+      <option value="game">Jogos</option>
+      <option value="update">Updates</option>
+      <option value="dlc">DLCs</option>
+    </select>
+    <select class="chip" id="fFw">
+      <option value="all">Qualquer firmware</option>
+    </select>
+    <select class="chip" id="fReg">
+      <option value="all">Qualquer regiÃ£o</option>
+    </select>
+    <span class="count" id="count"></span>
   </div>
-</div>
 
-<div class="rodape">
-  Inovare Store &bull; Cat&aacute;logo cortesia <a href="https://www.superpsx.com" target="_blank" style="color:#60a5fa">SuperPSX.com</a> (via <a href="https://github.com/tutw/SuperPSX-PS4" target="_blank" style="color:#60a5fa">tutw/SuperPSX-PS4</a>)<br>
-  Suporte: Emerson Dev &bull; WhatsApp 91 98469-8653 &bull; Pix 91 98407-4247
-</div>
+  <div id="list">
+    <div class="note"><div class="spin"></div>Carregando catÃ¡logoâ€¦</div>
+  </div>
+  <div class="pager" id="pager"></div>
+</main>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet" style="position:relative"></div></div>
+
+<footer>
+  <b>Inovare Desbloqueio</b> â€” catÃ¡logo baseado em bases pÃºblicas da comunidade PS4.<br>
+  Os arquivos ficam em servidores de terceiros. Use por sua conta.
+</footer>
 
 <script>
-const BASE = "https://raw.githubusercontent.com/tutw/SuperPSX-PS4/main/";
-const POR_PAGINA = 48;
-let catalogo = {};   // objeto url -> dados
-let filtrado = [];   // array de [url, dados]
-let pagina = 0;
-let servidorAtual = "games";
+const SRC = "https://raw.githubusercontent.com/tutw/SuperPSX-PS4/main/";
+const FILES = ["games.json","updates.json","DLC.json","akirabox.json","1fichier.json","other_servers.json"];
+const PER = 48;
 
-const status = document.getElementById("status");
-const grade = document.getElementById("grade");
-const pagBox = document.getElementById("paginacao");
-const total = document.getElementById("total");
+let ALL = [];
+let view = [];
+let page = 1;
+let state = {type:"all", fw:"all", reg:"all", q:""};
 
-async function carregar(servidor) {
-  servidorAtual = servidor;
-  status.style.display = "block";
-  status.textContent = "Carregando catálogo (" + servidor + ")...";
-  grade.style.display = "none";
-  pagBox.style.display = "none";
-  try {
-    const r = await fetch(BASE + servidor + ".json", { cache: "default" });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    catalogo = await r.json();
-    total.textContent = Object.keys(catalogo).length + " itens no catálogo";
-    status.style.display = "none";
-    aplicarFiltros();
-  } catch (e) {
-    status.innerHTML = "Erro ao carregar: " + e.message + "<br>Tente outro servidor no filtro acima.";
+const $ = s => document.querySelector(s);
+const esc = s => (s||"").replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const keyOf = e => ((e.cusa||"").trim() || (e.name||"").toLowerCase().trim()) + "|" + (e.type||"game");
+
+async function boot(){
+  const map = new Map();
+  const results = await Promise.allSettled(FILES.map(f=>fetch(SRC+f).then(r=>r.ok?r.json():{})));
+  for(const r of results){
+    if(r.status!=="fulfilled") continue;
+    const obj = r.value||{};
+    for(const url in obj){
+      const e = obj[url]; if(!e||!e.name) continue;
+      const k = keyOf(e);
+      let item = map.get(k);
+      if(!item){
+        item = {name:e.name,type:e.type||"game",region:e.region||"",fw:e.min_fw||"",
+                size:e.size||"",version:e.version||"",release:e.release||"",
+                cover:e.cover_url||"",cusa:e.cusa||"",links:[]};
+        map.set(k,item);
+      }
+      if(!item.cover && e.cover_url) item.cover=e.cover_url;
+      const label = e.download_text || (/akira/i.test(url)?"AkiraBox":/1fichier/i.test(url)?"1Fichier":"Download");
+      if(!item.links.some(l=>l.url===url)) item.links.push({url,label,size:e.size||item.size});
+    }
   }
+  ALL = [...map.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  buildFilters();
+  buildHero();
+  buildShelves();
+  apply();
 }
 
-function aplicarFiltros() {
-  const q = document.getElementById("busca").value.trim().toLowerCase();
-  const tipo = document.getElementById("filtroTipo").value;
-  const fw = document.getElementById("filtroFw").value;
-  pagina = 0;
-  filtrado = Object.entries(catalogo).filter(([url, d]) => {
-    if (q && !((d.name || "").toLowerCase().includes(q) ||
-               (d.cusa || "").toLowerCase().includes(q))) return false;
-    if (tipo && d.type !== tipo) return false;
-    if (fw) {
-      const m = (d.min_fw || "").match(/(\d+\.?\d*)/);
-      const nFw = m ? parseFloat(m[1]) : 0;
-      if (nFw > parseFloat(fw)) return false;
-    }
+function buildFilters(){
+  const fws = [...new Set(ALL.map(e=>e.fw).filter(Boolean))].sort();
+  const regs = [...new Set(ALL.map(e=>e.region).filter(Boolean))].sort();
+  $("#fFw").innerHTML = '<option value="all">Qualquer firmware</option>'+fws.map(f=>`<option>${esc(f)}</option>`).join("");
+  $("#fReg").innerHTML = '<option value="all">Qualquer regiÃ£o</option>'+regs.map(r=>`<option>${esc(r)}</option>`).join("");
+}
+
+function cardHTML(e){
+  const t = e.type==="update"?"pt-update":e.type==="dlc"?"pt-dlc":"pt-game";
+  const tl = e.type==="update"?"UPDATE":e.type==="dlc"?"DLC":"JOGO";
+  const cov = e.cover || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='4'/%3E";
+  return `<article class="card" data-k="${esc(keyOf(e))}">
+    <div class="cover">
+      <span class="ptype ${t}">${tl}</span>
+      ${e.region?`<span class="reg">${esc(e.region)}</span>`:""}
+      <img loading="lazy" src="${esc(cov)}" alt="${esc(e.name)}" onerror="this.style.opacity=.15">
+    </div>
+    <div class="c-body">
+      <div class="c-name">${esc(e.name)}</div>
+      <div class="c-meta">${e.fw?`<span>${esc(e.fw)}</span>`:""}${e.size?`<span>${esc(e.size)}</span>`:""}</div>
+    </div></article>`;
+}
+
+function buildHero(){
+  const picks = ALL.filter(e=>e.type==="game"&&e.cover).sort(()=>Math.random()-.5).slice(0,5);
+  if(picks.length<2) return;
+  $("#hero").hidden=false;
+  const stage=$("#heroStage"), th=$("#thumbs");
+  stage.innerHTML = picks.map((e,i)=>`<div class="hero-bg${i===0?' is-on':''}" data-i="${i}" style="background-image:url('${esc(e.cover)}')"></div>`).join("")
+    + picks.map((e,i)=>`<div class="slide${i===0?' is-on':''}" data-i="${i}">
+        <span class="tag">Destaque</span>
+        <h2>${esc(e.name)}</h2>
+        <p>${esc(e.region||"")} Â· ${esc(e.fw||"")} Â· ${esc(e.size||"")}</p>
+        <button class="cta" data-k="${esc(keyOf(e))}">Ver downloads</button>
+      </div>`).join("");
+  th.innerHTML = picks.map((e,i)=>`<button class="thumb${i===0?' is-on':''}" data-i="${i}">
+      <img src="${esc(e.cover)}" alt=""><span class="tp"></span></button>`).join("");
+  let i=0,t=0,paused=false; const DUR=6000,STEP=100;
+  const slides=[...stage.querySelectorAll('.slide')],bgs=[...stage.querySelectorAll('.hero-bg')],thumbs=[...th.querySelectorAll('.thumb')];
+  const show=n=>{i=(n+picks.length)%picks.length;t=0;
+    slides.forEach((s,k)=>s.classList.toggle('is-on',k===i));
+    bgs.forEach((b,k)=>b.classList.toggle('is-on',k===i));
+    thumbs.forEach((b,k)=>{b.classList.toggle('is-on',k===i);const p=b.querySelector('.tp');if(p)p.style.width='0%';});};
+  thumbs.forEach((b,k)=>b.onclick=()=>show(k));
+  $("#hero").onmouseenter=()=>paused=true; $("#hero").onmouseleave=()=>paused=false;
+  setInterval(()=>{if(paused||document.hidden)return;t+=STEP;const p=thumbs[i].querySelector('.tp');if(p)p.style.width=Math.min(100,t/DUR*100)+'%';if(t>=DUR)show(i+1);},STEP);
+  stage.querySelectorAll('.cta').forEach(b=>b.onclick=()=>openModal(b.dataset.k));
+}
+
+function shelfBlock(title, items){
+  const id = "sh"+Math.random().toString(36).slice(2,7);
+  return `<section class="shelf" data-shelf>
+    <div class="shelf-h"><span class="bar"></span><h3>${esc(title)}</h3>
+      <div class="arrows">
+        <button class="arrow" data-dir="-1" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="arrow" data-dir="1" aria-label="PrÃ³ximo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div></div>
+    <div class="track" id="${id}">${items.map(cardHTML).join("")}</div>
+  </section>`;
+}
+
+function buildShelves(){
+  const games = ALL.filter(e=>e.type==="game"&&e.cover);
+  const shuf = a=>a.slice().sort(()=>Math.random()-.5);
+  const html =
+    shelfBlock("ðŸ”¥ Em destaque", shuf(games).slice(0,20)) +
+    shelfBlock("ðŸ†• Novidades", games.slice(-20).reverse()) +
+    shelfBlock("ðŸŽ® Mais jogos", shuf(games).slice(0,20));
+  $("#shelves").innerHTML = html;
+  document.querySelectorAll('[data-shelf]').forEach(sh=>{
+    const track=sh.querySelector('.track'),arr=[...sh.querySelectorAll('.arrow')];
+    const upd=()=>{const max=track.scrollWidth-track.clientWidth-2;arr.forEach(a=>a.disabled=a.dataset.dir==="-1"?track.scrollLeft<=2:track.scrollLeft>=max);};
+    arr.forEach(a=>a.onclick=()=>track.scrollBy({left:+a.dataset.dir*track.clientWidth*.85,behavior:'smooth'}));
+    track.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+    track.querySelectorAll('.card').forEach(c=>c.onclick=()=>openModal(c.dataset.k));
+  });
+}
+
+function apply(){
+  const q=state.q.toLowerCase();
+  view = ALL.filter(e=>{
+    if(state.type!=="all"&&e.type!==state.type) return false;
+    if(state.fw!=="all"&&e.fw!==state.fw) return false;
+    if(state.reg!=="all"&&e.region!==state.reg) return false;
+    if(q&&!(e.name.toLowerCase().includes(q)||(e.cusa||"").toLowerCase().includes(q))) return false;
     return true;
   });
-  renderizar();
+  page=1; render();
 }
 
-function renderizar() {
-  grade.innerHTML = "";
-  const ini = pagina * POR_PAGINA;
-  const fim = Math.min(ini + POR_PAGINA, filtrado.length);
-  if (!filtrado.length) {
-    status.style.display = "block";
-    status.textContent = "Nenhum resultado para esta busca.";
-    grade.style.display = "none";
-    pagBox.style.display = "none";
-    return;
+function render(){
+  const total=view.length, pages=Math.max(1,Math.ceil(total/PER));
+  page=Math.min(page,pages);
+  $("#count").textContent = total.toLocaleString('pt-BR')+" itens";
+  const slice=view.slice((page-1)*PER,page*PER);
+  $("#list").innerHTML = slice.length
+    ? `<div class="grid">${slice.map(cardHTML).join("")}</div>`
+    : `<div class="note">Nada encontrado com esses filtros.</div>`;
+  $("#list").querySelectorAll('.card').forEach(c=>c.onclick=()=>openModal(c.dataset.k));
+  let pg=""; const win=2;
+  const mk=(n,l,on,dis)=>`<button ${dis?'disabled':''} class="${on?'on':''}" data-p="${n}">${l||n}</button>`;
+  if(pages>1){
+    pg+=mk(page-1,'â€¹',false,page<=1);
+    for(let n=1;n<=pages;n++){ if(n===1||n===pages||Math.abs(n-page)<=win){pg+=mk(n,null,n===page);}else if(Math.abs(n-page)===win+1){pg+=`<button disabled>â€¦</button>`;} }
+    pg+=mk(page+1,'â€º',false,page>=pages);
   }
-  status.style.display = "none";
-  grade.style.display = "grid";
-  for (let i = ini; i < fim; i++) {
-    const [url, d] = filtrado[i];
-    const card = document.createElement("div");
-    card.className = "card";
-    card.tabIndex = 0;
-    const capa = d.cover_url || "";
-    const tipoClass = "tipo-" + (d.type || "game");
-    card.innerHTML =
-      '<img loading="lazy" src="' + capa + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
-      '<div class="info">' +
-        '<div class="nome">' + escapar(d.name || "(sem nome)") + '</div>' +
-        '<div class="meta">' +
-          '<span class="tipo ' + tipoClass + '">' + (d.type || "?") + '</span>' +
-          (d.region ? d.region + ' &middot; ' : '') +
-          (d.size || '?') +
-          (d.min_fw ? ' &middot; fw ' + d.min_fw : '') +
-        '</div>' +
-      '</div>';
-    card.addEventListener("click", () => abrirDetalhe(url, d));
-    card.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirDetalhe(url, d); }
-    });
-    grade.appendChild(card);
-  }
-  pagBox.style.display = "flex";
-  document.getElementById("pagInfo").textContent =
-    "Página " + (pagina + 1) + " de " + Math.ceil(filtrado.length / POR_PAGINA) +
-    " (" + filtrado.length + " itens)";
-  document.getElementById("btnAnterior").disabled = pagina === 0;
-  document.getElementById("btnProxima").disabled = fim >= filtrado.length;
-  window.scrollTo(0, 0);
+  $("#pager").innerHTML=pg;
+  $("#pager").querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{page=+b.dataset.p;render();window.scrollTo({top:$("#title").offsetTop-80,behavior:'smooth'});});
 }
 
-function abrirDetalhe(url, d) {
-  document.getElementById("dName").textContent = d.name || "(sem nome)";
-  document.getElementById("dCapa").src = d.cover_url || "";
-  document.getElementById("dCapa").style.display = d.cover_url ? "block" : "none";
-  document.getElementById("dTipo").textContent = d.type || "?";
-  document.getElementById("dVersao").textContent = d.version || "?";
-  document.getElementById("dFw").textContent = d.min_fw || "?";
-  document.getElementById("dTamanho").textContent = d.size || "?";
-  document.getElementById("dRegiao").textContent = d.region || "?";
-  document.getElementById("dCusa").textContent = d.cusa || "?";
-  document.getElementById("dRelease").textContent = d.release || "?";
-  document.getElementById("dServidor").textContent = servidorAtual;
-  document.getElementById("dDownload").href = url;
-  document.getElementById("detalhe").style.display = "block";
-  document.body.style.overflow = "hidden";
+function openModal(k){
+  const e=ALL.find(x=>keyOf(x)===k); if(!e) return;
+  const tl = e.type==="update"?"Update":e.type==="dlc"?"DLC":"Jogo";
+  $("#sheet").innerHTML = `
+    <button class="xbtn" id="xbtn">Ã—</button>
+    <div class="sheet-top">
+      <img src="${esc(e.cover||'')}" alt="" onerror="this.style.opacity=.15">
+      <div>
+        <h2>${esc(e.name)}</h2>
+        <div class="sheet-meta">
+          <span>${tl}</span>${e.region?`<span>${esc(e.region)}</span>`:""}
+          ${e.fw?`<span>FW ${esc(e.fw)}</span>`:""}${e.version?`<span>v${esc(e.version)}</span>`:""}
+          ${e.size?`<span>${esc(e.size)}</span>`:""}${e.release?`<span>${esc(e.release)}</span>`:""}
+          ${e.cusa?`<span>${esc(e.cusa)}</span>`:""}
+        </div>
+      </div>
+    </div>
+    <div class="dls"><h4>${e.links.length} link(s) de download</h4>
+      ${e.links.map(l=>`<div class="dl"><div><div class="dn">${esc(l.label)}</div>${l.size?`<div class="ds">${esc(l.size)}</div>`:""}</div>
+        <a href="${esc(l.url)}" target="_blank" rel="noopener">Baixar PKG</a></div>`).join("")}
+    </div>`;
+  $("#modal").classList.add("on");
+  $("#xbtn").onclick=closeModal;
 }
+function closeModal(){$("#modal").classList.remove("on");}
 
-function fecharDetalhe() {
-  document.getElementById("detalhe").style.display = "none";
-  document.body.style.overflow = "";
-}
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal();};
+document.addEventListener('keydown',e=>{if(e.key==="Escape")closeModal();});
+let qt; $("#q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value;apply();},220);};
+$("#fType").onchange=e=>{state.type=e.target.value;syncNav();apply();};
+$("#fFw").onchange=e=>{state.fw=e.target.value;apply();};
+$("#fReg").onchange=e=>{state.reg=e.target.value;apply();};
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=ev=>{ev.preventDefault();state.type=a.dataset.f;$("#fType").value=a.dataset.f;syncNav();apply();window.scrollTo({top:$("#title").offsetTop-80,behavior:'smooth'});});
+function syncNav(){document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.f===state.type));$("#title").textContent={all:"CatÃ¡logo",game:"Jogos",update:"Updates",dlc:"DLCs"}[state.type];}
+window.addEventListener('scroll',()=>$("#hdr").classList.toggle('is-scrolled',scrollY>40),{passive:true});
+$("#mode").onclick=()=>{const l=document.documentElement.classList.toggle('light');document.documentElement.classList.toggle('dark',!l);try{localStorage.setItem('inv-mode',l?'light':'dark');}catch(e){}};
+$("#burger").onclick=()=>$("#q").focus();
+try{if(localStorage.getItem('inv-mode')==='light'){document.documentElement.classList.add('light');document.documentElement.classList.remove('dark');}}catch(e){}
 
-function escapar(s) {
-  return String(s).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-// eventos
-document.getElementById("busca").addEventListener("input", aplicarFiltros);
-document.getElementById("filtroTipo").addEventListener("change", aplicarFiltros);
-document.getElementById("filtroFw").addEventListener("change", aplicarFiltros);
-document.getElementById("filtroServidor").addEventListener("change", (e) => carregar(e.target.value));
-document.getElementById("btnAnterior").addEventListener("click", () => { pagina--; renderizar(); });
-document.getElementById("btnProxima").addEventListener("click", () => { pagina++; renderizar(); });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") fecharDetalhe();
-});
-
-// iniciar
-carregar("games");
+boot().catch(err=>{$("#list").innerHTML=`<div class="note">Erro ao carregar catÃ¡logo:<br>${esc(err.message)}</div>`;});
 </script>
 </body>
 </html>
