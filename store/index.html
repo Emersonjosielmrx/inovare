@@ -3,850 +3,837 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111113">
+<meta name="theme-color" content="#0b0b0f">
 <meta name="referrer" content="never">
-<title>Inovare Store — Jogos PS4 PKG</title>
-<meta name="description" content="Jogos, updates e DLCs de PS4 em PKG, com filtro de dublagem e legenda em português. Inovare Desbloqueio.">
-<style>
-/* Compatível com o navegador do PS4 (WebKit antigo): sem gap em flex, sem aspect-ratio, sem inset, JS em ES5. */
-:root{
-  --accent:#4e7dff; --accent2:#ff7043; --ok:#2fbf71; --br:#18a957;
-  --bg:#0e0f12; --bg2:#15171c; --card:#1b1e25; --line:#262a33;
-  --txt:#f2f4f8; --dim:#9aa3b2; --head:#111113;
-}
-html.light{ --bg:#f3f4f6; --bg2:#fcfcfc; --card:#fff; --line:#e1e4ea; --txt:#15171c; --dim:#5a6372; }
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-button,select,input{font-family:inherit}
-button{cursor:pointer}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* CABEÇALHO */
-.hdr{position:-webkit-sticky;position:sticky;top:0;z-index:50;background:var(--head);border-bottom:1px solid rgba(255,255,255,.06)}
-.hdr.is-scrolled{box-shadow:0 4px 18px rgba(0,0,0,.5)}
-.hdr-in{max-width:1320px;margin:0 auto;display:flex;align-items:center;padding:12px 18px}
-.hdr-in > *{margin-right:12px}
-.hdr-in > *:last-child{margin-right:0}
-.logo{display:flex;align-items:center;font-weight:800;font-size:19px;color:#fff;white-space:nowrap}
-.logo b{color:var(--accent);margin-left:5px}
-.logo .dot{width:11px;height:11px;border-radius:50%;margin-right:9px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
-.nav{display:flex}
-.nav a{color:#cdd3de;padding:8px 11px;border-radius:9px;font-size:14px;font-weight:600;margin-right:2px;white-space:nowrap}
-.nav a:hover,.nav a.on{background:rgba(255,255,255,.1);color:#fff}
-.search{flex:1 1 auto;max-width:420px;margin-left:auto;display:flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:0 10px;position:relative}
-.search svg{opacity:.6;flex:0 0 auto}
-.search input{background:transparent;border:0;outline:0;color:#fff;padding:11px 8px;width:100%;font-size:15px}
-.sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:none;box-shadow:0 12px 30px rgba(0,0,0,.5)}
-.sugg a{display:flex;align-items:center;padding:8px 10px;color:var(--txt);font-size:14px;border-bottom:1px solid var(--line)}
-.sugg a:last-child{border-bottom:0}
-.sugg a:hover,.sugg a.on{background:var(--card)}
-.sugg img{width:34px;height:45px;object-fit:cover;border-radius:5px;margin-right:10px;background:#0a0b0e}
-.sugg small{color:var(--dim);display:block;font-size:11px;margin-top:2px}
-.ib{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);color:#dfe4ec;min-width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 10px;font-size:13px;font-weight:700;white-space:nowrap}
-.ib:hover{color:#fff;background:rgba(255,255,255,.14)}
-.fwbtn b{color:var(--accent);margin-left:4px}
-
-/* DESTAQUE */
-.hero{max-width:1320px;margin:22px auto 0;padding:0 18px}
-.hero-stage{position:relative;height:360px;border-radius:18px;overflow:hidden;background:var(--card)}
-.hero-bg{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;-webkit-transition:opacity .6s;transition:opacity .6s;background-size:cover;background-position:center}
-.hero-bg.is-on{opacity:1}
-.hero-shade{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(8,9,12,.95) 0%,rgba(8,9,12,.72) 45%,rgba(8,9,12,.2) 100%)}
-.hero-cover{position:absolute;right:40px;top:30px;bottom:30px;width:225px;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);display:none}
-.hero-cover img{width:100%;height:100%;object-fit:cover}
-.hero-cover.is-on{display:block}
-.slide{position:absolute;z-index:2;left:0;top:0;height:100%;max-width:620px;padding:40px;display:none;flex-direction:column;justify-content:center}
-.slide.is-on{display:flex}
-.slide > *{margin:0 0 12px}
-.tag{display:inline-block;align-self:flex-start;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.6px;padding:5px 11px;border-radius:7px;text-transform:uppercase}
-.slide h2{font-size:34px;line-height:1.1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.slide p{color:#d6dbe4;font-size:14px;line-height:1.5}
-.slide .desc{max-height:63px;overflow:hidden}
-.cta{align-self:flex-start;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:700;padding:12px 22px;border:0;border-radius:11px;font-size:15px}
-.thumbs{display:flex;margin:14px 2px 0;overflow-x:auto;padding-bottom:4px}
-.thumb{position:relative;flex:0 0 auto;width:120px;margin-right:10px;border-radius:11px;overflow:hidden;border:2px solid transparent;background:var(--card);opacity:.55;padding:0}
-.thumb.is-on{opacity:1;border-color:var(--accent)}
-.thumb img{width:100%;height:68px;object-fit:cover}
-.thumb .tp{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
-
-/* CATEGORIAS RÁPIDAS */
-.quick{display:flex;flex-wrap:wrap;margin:26px 0 0}
-.qk{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 14px;margin:0 10px 10px 0;font-weight:700;font-size:14px}
-.qk:hover{border-color:var(--accent)}
-.qk .n{margin-left:8px;color:var(--dim);font-weight:600;font-size:12px}
-.qk .ic{margin-right:8px;font-size:16px}
-.qk .ic.br{background:#18a957;color:#fff;font-size:10px;font-weight:900;padding:3px 5px;border-radius:5px}
-
-/* PRATELEIRAS */
-.wrap{max-width:1320px;margin:0 auto;padding:0 18px}
-.shelf{margin:30px 0 0}
-.shelf-h{display:flex;align-items:center;margin:0 0 14px}
-.shelf-h .bar{width:5px;height:22px;border-radius:3px;margin-right:12px;background:linear-gradient(var(--accent),var(--accent2))}
-.shelf-h h3{margin:0;font-size:20px;font-weight:800}
-.shelf-h .all{margin-left:14px;color:var(--accent);font-size:13px;font-weight:700;white-space:nowrap}
-.arrows{margin-left:auto;display:flex}
-.arrow{width:38px;height:38px;margin-left:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);display:flex;align-items:center;justify-content:center;font-size:20px}
-.arrow:disabled{opacity:.35;cursor:default}
-.track{display:flex;overflow-x:auto;padding:4px 2px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.track .card{flex:0 0 172px;width:172px;margin-right:16px}
-
-/* CARDS */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-gap:18px;margin:16px 0 30px}
-.list .card{display:flex;align-items:center}
-.list{display:block}
-.list .card{margin-bottom:10px}
-.list .cover{flex:0 0 66px;width:66px;padding-top:0;height:88px}
-.list .badges,.list .fav{display:none}
-.list .c-body{flex:1 1 auto}
-.list .c-name{height:auto}
-.card{display:block;position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;-webkit-transition:-webkit-transform .18s;transition:transform .18s,box-shadow .18s;cursor:pointer}
-.card:hover,.card:focus{-webkit-transform:translateY(-4px);transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.45);outline:0}
-.card:focus{border-color:var(--accent)}
-.cover{position:relative;padding-top:133.33%;background:#0a0b0e;overflow:hidden}
-.cover img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
-.cover .ph{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-weight:800;color:#5d6678;font-size:14px}
-.badges{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap}
-.b{font-size:10px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;padding:4px 7px;border-radius:6px;color:#fff;margin:0 4px 4px 0}
-.b-g{background:rgba(78,125,255,.95)} .b-u{background:rgba(255,112,67,.95)} .b-d{background:rgba(168,98,255,.95)}
-.b-ps2{background:rgba(20,20,24,.9);border:1px solid #6b7385} .b-pc{background:rgba(20,20,24,.9);border:1px solid #6b7385}
-.b-br{background:rgba(24,169,87,.96)} .b-lg{background:rgba(24,169,87,.75)}
-.fav{position:absolute;bottom:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:16px;line-height:32px;padding:0}
-.fav.on{color:#ffd23f}
-.c-body{padding:10px 11px 12px}
-.c-name{font-size:13.5px;font-weight:700;line-height:1.25;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.c-meta{margin-top:7px;display:flex;flex-wrap:wrap;font-size:11px;color:var(--dim)}
-.c-meta span{background:var(--bg2);padding:3px 7px;border-radius:6px;margin:0 5px 4px 0}
-.c-meta .okfw{color:var(--ok)}
-
-/* FILTROS */
-.filters{display:flex;flex-wrap:wrap;align-items:center;margin:30px 0 4px}
-.filters > *{margin:0 10px 8px 0}
-.filters h1{font-size:24px;margin-right:14px;font-weight:800}
-.chip{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:9px 13px;border-radius:10px;font-size:13px;font-weight:600;display:inline-block}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.chip.br.on{background:var(--br);border-color:var(--br)}
-select.chip{-webkit-appearance:none;appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239aa3b2' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
-select.chip.set{border-color:var(--accent);color:var(--accent)}
-.toggles{display:flex;flex-wrap:wrap;width:100%;margin:0 0 4px}
-.toggles .chip{margin:0 8px 8px 0}
-.count{margin-left:auto !important;color:var(--dim);font-size:13px}
-.clear{background:transparent;border:0;color:var(--accent);font-weight:700;font-size:13px}
-.viewbtns{display:flex}
-.viewbtns button{margin-left:6px}
-
-/* PAGINAÇÃO */
-.pager{display:flex;justify-content:center;flex-wrap:wrap;margin:6px 0 50px}
-.pager button{background:var(--card);border:1px solid var(--line);color:var(--txt);min-width:42px;height:42px;margin:0 4px 8px;border-radius:10px;font-weight:700}
-.pager button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.pager button:disabled{opacity:.4;cursor:default}
-
-/* JANELA DO JOGO */
-.modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.8)}
-.modal.on{display:flex}
-.sheet{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-width:820px;width:100%;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch}
-.sheet-top{display:flex;padding:22px;border-bottom:1px solid var(--line)}
-.sheet-cov{flex:0 0 160px;width:160px;margin-right:20px;border-radius:12px;overflow:hidden}
-.sheet-top h2{margin:0 0 10px;font-size:23px;padding-right:40px}
-.meta{display:flex;flex-wrap:wrap}
-.meta span{background:var(--card);border:1px solid var(--line);padding:5px 10px;border-radius:8px;font-size:12px;color:var(--dim);margin:0 8px 8px 0}
-.meta span.g{color:var(--ok);border-color:rgba(47,191,113,.45)}
-.actions{display:flex;flex-wrap:wrap;margin-top:6px}
-.actions .chip{margin:0 8px 8px 0}
-.about{padding:16px 22px 4px;font-size:14px;line-height:1.6;color:var(--dim)}
-.trailer{position:relative;padding-top:56.25%;margin:0 22px 8px;border-radius:12px;overflow:hidden;background:#000}
-.trailer iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.vtabs{display:flex;flex-wrap:wrap;padding:14px 22px 0}
-.vtab{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 12px;margin:0 8px 8px 0;font-size:13px;font-weight:700;text-align:left}
-.vtab small{display:block;font-weight:600;color:var(--dim);font-size:11px;margin-top:2px}
-.vtab.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.langs{margin:6px 22px 4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
-.langs div{margin:3px 0}
-.langs b{display:inline-block;min-width:150px}
-.langs .yes{color:var(--ok);font-weight:800}
-.langs .no{color:var(--accent2);font-weight:800}
-.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 16px;margin-top:10px}
-.tab{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--dim);font-weight:800;font-size:14px;padding:14px 12px 11px}
-.tab.on{color:var(--txt);border-bottom-color:var(--accent)}
-.tab small{background:var(--card);border-radius:20px;padding:2px 7px;margin-left:5px;font-size:11px}
-.dls{padding:16px 22px 24px}
-.dl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-.dl.ok{border-color:rgba(47,191,113,.55)}
-.dl.no{opacity:.6}
-.dl-h{display:flex;align-items:center;flex-wrap:wrap}
-.dl-h .dn{font-weight:800;font-size:14px;margin-right:10px}
-.dl-h .ds{font-size:12px;color:var(--dim);margin-right:10px}
-.pill{font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;margin-right:6px}
-.pill.ok{background:rgba(47,191,113,.15);color:var(--ok)}
-.pill.no{background:rgba(255,112,67,.15);color:var(--accent2)}
-.srv{display:flex;flex-wrap:wrap;margin-top:10px}
-.srv a{display:inline-block;background:var(--bg2);border:1px solid var(--line);color:var(--txt);font-weight:700;padding:9px 13px;border-radius:9px;font-size:13px;margin:0 8px 8px 0}
-.srv a.first{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff}
-.srv a.pref{box-shadow:0 0 0 2px #ffd23f}
-.srv a i{font-style:normal;font-size:10px;font-weight:800;margin-left:6px;padding:2px 5px;border-radius:5px;background:rgba(0,0,0,.35)}
-.pw{display:flex;align-items:center;flex-wrap:wrap;font-size:13px;margin:4px 0 12px;color:var(--dim)}
-.pw code{background:var(--card);border:1px solid var(--line);padding:5px 9px;border-radius:7px;color:var(--txt);margin:0 8px;font-size:13px}
-.xbtn{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;z-index:3}
-.tip{font-size:12px;color:var(--dim);margin:4px 0 14px;line-height:1.55}
-.warn{background:rgba(255,112,67,.1);border:1px solid rgba(255,112,67,.4);color:var(--txt);border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 12px;line-height:1.5}
-.related{padding:0 22px 24px}
-.related h4{margin:4px 0 12px;font-size:15px}
-.related .track .card{flex-basis:130px;width:130px;margin-right:12px}
-
-/* PREFERÊNCIAS */
-.prefs .row{margin:0 0 18px}
-.prefs label{display:block;font-weight:800;font-size:14px;margin-bottom:8px}
-.prefs .opts{display:flex;flex-wrap:wrap}
-.prefs .opts button{margin:0 8px 8px 0}
-
-.note{text-align:center;color:var(--dim);padding:60px 20px;font-size:15px;line-height:1.6}
-.spin{width:34px;height:34px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;-webkit-animation:sp 1s linear infinite;animation:sp 1s linear infinite;margin:0 auto 16px}
-@-webkit-keyframes sp{to{-webkit-transform:rotate(360deg)}}
-@keyframes sp{to{transform:rotate(360deg)}}
-.toast{position:fixed;left:50%;bottom:24px;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:#111113;color:#fff;border:1px solid #333;padding:12px 18px;border-radius:12px;font-size:14px;z-index:200;display:none;max-width:90%}
-.totop{position:fixed;right:18px;bottom:18px;z-index:60;display:none}
-footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 18px;text-align:center;color:var(--dim);font-size:13px;line-height:1.7}
-footer b{color:var(--accent)}
-
-@media(max-width:1100px){ .nav{display:none} .fwbtn span{display:none} }
-@media(max-width:700px){
-  .hdr-in{flex-wrap:wrap}
-  .search{order:5;max-width:none;width:100%;margin:10px 0 0 !important;flex-basis:100%}
-  .hero-stage{height:300px} .hero-cover{display:none !important}
-  .slide{padding:24px} .slide h2{font-size:24px} .slide .desc{display:none}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));grid-gap:12px}
-  .sheet-top{display:block} .sheet-cov{width:120px;margin:0 0 14px}
-  .track .card{flex-basis:140px;width:140px;margin-right:12px}
-  .langs b{min-width:0;display:block}
-  .modal{padding:0} .sheet{max-height:100vh;height:100%;border-radius:0}
-}
-</style>
+<title>Inovare Store</title>
+<meta name="description" content="Jogos de PS4 em PKG, com filtros de dublagem e legenda em português. Inovare Desbloqueio.">
 <script>
-/* capa bloqueada (o site de origem recusa imagens pedidas de outro site): tenta de novo por um conversor de imagem */
+/* capa bloqueada pelo site de origem: tenta de novo por um conversor de imagem */
 function imgFail(img){
-  if (img.getAttribute("data-retry")) { img.style.display = "none"; return; }
+  if (img.getAttribute("data-retry")) { img.style.visibility = "hidden"; return; }
   img.setAttribute("data-retry", "1");
   var src = img.getAttribute("src") || "";
-  if (/^https?:\/\/wsrv\.nl/.test(src)) { img.style.display = "none"; return; }
+  if (/^https?:\/\/wsrv\.nl/.test(src)) { img.style.visibility = "hidden"; return; }
   img.src = "https://wsrv.nl/?url=" + encodeURIComponent(src.replace(/^https?:\/\//, "")) + "&w=400&output=jpg&q=80";
 }
-</script></head>
+</script>
+<style>
+/* Feito para rodar também no navegador do PS4 (WebKit antigo): ES5, sem gap em flex, sem aspect-ratio, sem inset. */
+:root{--red:#e50914;--blue:#4e7dff;--orange:#ff7043;--green:#1db954;--bg:#0b0b0f;--panel:#16171d;--panel2:#1f2028;--line:#2a2c36;--txt:#f5f5f7;--dim:#a3a7b3}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,select,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block}
+
+/* ---------- topo ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;padding:14px 4%;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));-webkit-transition:background .3s;transition:background .3s}
+.top.solid{background:rgba(11,11,15,.97);box-shadow:0 2px 16px rgba(0,0,0,.6)}
+.top > *{margin-right:18px}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.5px;color:var(--red);white-space:nowrap}
+.logo small{color:#fff;font-weight:700;font-size:13px;margin-left:6px;letter-spacing:.5px}
+.menu{display:flex}
+.menu a{color:#e5e5e5;font-size:14px;margin-right:18px;white-space:nowrap;opacity:.8}
+.menu a:hover,.menu a.on{opacity:1;font-weight:700}
+.sp{flex:1 1 auto}
+.search{display:flex;align-items:center;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:0 10px;width:280px;position:relative}
+.search input{background:transparent;border:0;outline:0;color:#fff;padding:9px 8px;width:100%;font-size:14px}
+.sugg{position:absolute;left:0;right:0;top:100%;margin-top:6px;background:#141419;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:none;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.sugg a{display:flex;align-items:center;padding:7px 10px;font-size:14px;border-bottom:1px solid var(--line)}
+.sugg a.on,.sugg a:hover{background:var(--panel2)}
+.sugg img{width:32px;height:43px;object-fit:cover;border-radius:4px;margin-right:10px;background:#000}
+.sugg small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.tbtn{background:transparent;border:0;color:#fff;font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.12)}
+.tbtn.donate{background:var(--green);font-weight:800;color:#04130a}
+.tbtn.donate:hover{background:#2bd469}
+.lang{background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:7px 8px;font-size:13px}
+.lang option{color:#000}
+
+/* ---------- destaque grande (muda conforme a capa em foco) ---------- */
+.billboard{position:relative;height:78vh;min-height:430px;max-height:760px;overflow:hidden}
+.bb-img{position:absolute;top:0;left:0;right:0;bottom:0;background-size:cover;background-position:center 20%;-webkit-transition:opacity .5s;transition:opacity .5s;-webkit-transform:scale(1.04);transform:scale(1.04)}
+.bb-img.blur{-webkit-filter:blur(18px) brightness(.55);filter:blur(18px) brightness(.55);-webkit-transform:scale(1.2);transform:scale(1.2)}
+.bb-shade{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(11,11,15,.96) 0%,rgba(11,11,15,.75) 38%,rgba(11,11,15,.1) 75%),linear-gradient(0deg,var(--bg) 0%,rgba(11,11,15,0) 30%)}
+.bb-cover{position:absolute;right:7%;top:15%;width:250px;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.bb-cover img{width:100%}
+.bb-info{position:absolute;left:4%;top:20%;width:48%;max-width:640px}
+.bb-kicker{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+.bb-title{font-size:48px;line-height:1.05;font-weight:900;margin:0 0 14px;text-shadow:0 3px 20px rgba(0,0,0,.6)}
+.bb-meta{display:flex;flex-wrap:wrap;align-items:center;font-size:14px;color:#ddd;margin-bottom:12px}
+.bb-meta > *{margin:0 10px 6px 0}
+.bb-desc{font-size:16px;line-height:1.5;color:#e8e8e8;max-height:96px;overflow:hidden;margin:0 0 20px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.bb-actions{display:flex;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;border:0;border-radius:6px;padding:11px 22px;font-size:16px;font-weight:800;margin:0 10px 10px 0}
+.btn.play{background:#fff;color:#000}
+.btn.play:hover{background:#ddd}
+.btn.more{background:rgba(109,109,110,.7);color:#fff}
+.btn.more:hover{background:rgba(109,109,110,.45)}
+.btn.small{padding:8px 14px;font-size:13px}
+
+/* ---------- selos ---------- */
+.pl{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.3px;padding:3px 6px;border-radius:4px;line-height:1.2;white-space:nowrap}
+.pl.ps4{background:#003791;color:#fff}
+.pl.ps2{background:#2a2a2a;color:#fff;border:1px solid #888}
+.pl.pc{background:#2a2a2a;color:#fff;border:1px solid #888}
+.pl.dub{background:var(--green);color:#04130a}
+.pl.leg{background:#0d3d22;color:#7cf0a6;border:1px solid #1db954}
+.pl.ptpt{background:#173d17;color:#a8eaa8;border:1px solid #3a7d3a}
+.pl.upd{background:rgba(255,112,67,.18);color:#ffab91;border:1px solid rgba(255,112,67,.6)}
+.pl.dlc{background:rgba(168,98,255,.18);color:#d3b5ff;border:1px solid rgba(168,98,255,.6)}
+.pl.pkg{background:rgba(78,125,255,.2);color:#a9c0ff;border:1px solid rgba(78,125,255,.6)}
+.pl.ok{color:var(--green)}
+.match{color:#46d369;font-weight:800}
+
+/* ---------- fileiras ---------- */
+.rows{position:relative;z-index:5;margin-top:-120px;padding-bottom:40px}
+.row{margin:0 0 34px}
+.row-h{display:flex;align-items:baseline;padding:0 4%;margin:0 0 10px}
+.row-h h2{font-size:21px;font-weight:800;margin:0}
+.row-h a{margin-left:14px;font-size:13px;color:#54b9c5;font-weight:700;opacity:0;-webkit-transition:opacity .2s;transition:opacity .2s}
+.row:hover .row-h a{opacity:1}
+.slider{position:relative}
+.track{display:flex;overflow-x:auto;overflow-y:visible;padding:14px 4% 26px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.nav{position:absolute;top:14px;bottom:26px;width:4%;min-width:34px;z-index:4;border:0;background:rgba(11,11,15,.55);color:#fff;font-size:34px;opacity:0;-webkit-transition:opacity .2s;transition:opacity .2s}
+.slider:hover .nav{opacity:1}
+.nav.l{left:0}
+.nav.r{right:0}
+.nav:disabled{display:none}
+
+/* cartão: cresce e mostra detalhes ao passar o mouse ou receber foco (controle do PS4) */
+.t{position:relative;flex:0 0 auto;width:15.4vw;min-width:150px;max-width:230px;margin-right:8px;border-radius:6px;background:var(--panel);-webkit-transition:-webkit-transform .25s,box-shadow .25s;transition:transform .25s,box-shadow .25s;outline:0;z-index:1}
+.t .poster{position:relative;width:100%;padding-top:133%;border-radius:6px;overflow:hidden;background:#111}
+.t .poster img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.t .poster .ph{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;color:#666;font-weight:800}
+.t .corner{position:absolute;left:6px;top:6px;right:6px;display:flex;flex-wrap:wrap}
+.t .corner .pl{margin:0 4px 4px 0;box-shadow:0 1px 6px rgba(0,0,0,.9)}
+.t .name{font-size:13px;font-weight:700;padding:8px 4px 0;line-height:1.25;height:40px;overflow:hidden}
+.t .hov{display:none;padding:10px 10px 12px;background:var(--panel2);border-radius:0 0 6px 6px}
+.t .hov .acts{display:flex;align-items:center;margin-bottom:8px}
+.circ{width:32px;height:32px;border-radius:50%;border:2px solid rgba(255,255,255,.6);background:rgba(30,30,30,.7);color:#fff;font-size:14px;margin-right:6px;padding:0;line-height:28px;text-align:center}
+.circ.w{background:#fff;color:#000;border-color:#fff}
+.circ.on{color:#ffd23f;border-color:#ffd23f}
+.t .hov .ln{font-size:12px;color:#ddd;margin-bottom:5px;line-height:1.5}
+.t .hov .ln .pl{margin:0 4px 3px 0}
+.t:hover,.t:focus{-webkit-transform:scale(1.28);transform:scale(1.28);z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.85)}
+.t:hover .name,.t:focus .name{display:none}
+.t:hover .hov,.t:focus .hov{display:block}
+.t:hover .poster,.t:focus .poster{border-radius:6px 6px 0 0}
+.track .t:first-child:hover,.track .t:first-child:focus{-webkit-transform-origin:left center;transform-origin:left center}
+.track .t:last-child:hover,.track .t:last-child:focus{-webkit-transform-origin:right center;transform-origin:right center}
+.top10 .t{width:15.4vw;min-width:150px;max-width:230px;margin-left:70px;background:transparent}
+.top10 .t .num{position:absolute;left:-74px;bottom:40px;font-size:150px;font-weight:900;line-height:.8;color:var(--bg);-webkit-text-stroke:4px #6b6b6b;letter-spacing:-14px;z-index:0}
+.top10 .t .poster,.top10 .t .name,.top10 .t .hov{position:relative;z-index:1}
+
+/* ---------- barra de filtros (combináveis) ---------- */
+.fbar{padding:96px 4% 0}
+.fbar h1{font-size:30px;margin:0 0 6px}
+.fbar .sub{color:var(--dim);font-size:14px;margin:0 0 16px}
+.fgroups{display:flex;flex-wrap:wrap}
+.fg{margin:0 22px 14px 0}
+.fg b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600;margin:0 6px 6px 0;white-space:nowrap}
+.chip:hover{border-color:#777}
+.chip.on{background:#fff;border-color:#fff;color:#000}
+.chip.on.g{background:var(--green);border-color:var(--green);color:#04130a}
+select.chip{-webkit-appearance:none;appearance:none;padding-right:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23a3a7b3' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+select.chip option{color:#000}
+.active{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0 6px}
+.active .chip{background:#2b2d38}
+.active .chip:after{content:" ×";font-weight:900}
+.count{color:var(--dim);font-size:14px;margin-right:12px}
+.grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:14px 4% 10px}
+.grid .t{width:15.4vw;min-width:140px;max-width:220px;margin:0 10px 22px 0}
+.more-btn{display:block;margin:6px auto 60px;background:var(--panel2);border:1px solid var(--line);color:#fff;font-weight:800;padding:12px 26px;border-radius:6px}
+.empty{padding:40px 4%;color:var(--dim);font-size:16px}
+
+/* ---------- janela de detalhes ---------- */
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,.75);overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}
+.modal.on{display:block}
+.box{position:relative;max-width:900px;margin:34px auto 60px;background:#181920;border-radius:10px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.8)}
+.box-hero{position:relative;height:420px;background-size:cover;background-position:center 25%}
+.box-hero .shade{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(0deg,#181920 2%,rgba(24,25,32,.2) 60%,rgba(24,25,32,.5) 100%)}
+.box-hero iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.box-hero .inner{position:absolute;left:44px;bottom:30px;right:44px}
+.box-hero h2{font-size:40px;font-weight:900;margin:0 0 16px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.x{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:#181920;color:#fff;font-size:22px}
+.box-body{padding:6px 44px 30px}
+.cols{display:flex}
+.cols .main{flex:1 1 62%;padding-right:30px}
+.cols .side{flex:1 1 38%;font-size:14px;color:var(--dim);line-height:1.7}
+.cols .side span{color:#fff}
+.meta-line{display:flex;flex-wrap:wrap;align-items:center;font-size:15px;margin:0 0 12px}
+.meta-line > *{margin:0 10px 6px 0}
+.desc{font-size:15px;line-height:1.6;color:#e6e6e6;margin:0 0 6px}
+.tr-note{font-size:11px;color:var(--dim);margin:0 0 16px}
+.sect{font-size:20px;font-weight:800;margin:26px 0 12px}
+.vers{display:flex;flex-wrap:wrap}
+.ver{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 8px 8px 0;text-align:left;font-size:13px;font-weight:700}
+.ver small{display:block;color:var(--dim);font-weight:600;margin-top:3px}
+.ver.on{border-color:#fff;box-shadow:0 0 0 1px #fff}
+.langbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;margin:6px 0 4px}
+.langbox div{margin:4px 0}
+.yes{color:var(--green);font-weight:800}
+.no{color:#ff8a65;font-weight:800}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:22px 0 14px}
+.tab{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--dim);font-weight:800;font-size:15px;padding:10px 14px 9px}
+.tab.on{color:#fff;border-bottom-color:var(--red)}
+.file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.file .fh{display:flex;flex-wrap:wrap;align-items:center;font-weight:800;font-size:14px}
+.file .fh > *{margin:0 8px 4px 0}
+.hosts{display:flex;flex-wrap:wrap;margin-top:8px}
+.hosts a{display:inline-flex;align-items:center;background:#2a2b35;border-radius:6px;padding:8px 12px;margin:0 8px 8px 0;font-size:13px;font-weight:700}
+.hosts a.first{background:#fff;color:#000}
+.hosts a.pref{box-shadow:0 0 0 2px #ffd23f}
+.hosts a i{font-style:normal;font-size:10px;font-weight:900;margin-left:6px;padding:2px 5px;border-radius:4px;background:rgba(78,125,255,.35)}
+.hosts a.first i{background:#003791;color:#fff}
+.pw{font-size:14px;color:var(--dim);margin:0 0 12px}
+.pw code{background:#2a2b35;color:#fff;padding:4px 8px;border-radius:5px;margin:0 6px}
+.warn{background:rgba(255,112,67,.12);border:1px solid rgba(255,112,67,.45);border-radius:8px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+.hint{font-size:12px;color:var(--dim);line-height:1.6;margin:8px 0 0}
+.box .track{padding-left:0;padding-right:0}
+
+/* ---------- painéis (minha lista, conta, doação) ---------- */
+.panel{max-width:560px;margin:70px auto;background:#181920;border-radius:12px;padding:30px;position:relative}
+.panel h2{margin:0 0 6px;font-size:26px}
+.panel p{color:var(--dim);line-height:1.6;font-size:15px}
+.field{width:100%;background:#2a2b35;border:1px solid var(--line);border-radius:6px;padding:12px;color:#fff;font-size:15px;margin:0 0 10px}
+.pixqr{display:block;width:220px;height:220px;margin:10px auto 16px;background:#fff;border-radius:10px;padding:8px}
+.pixcode{width:100%;font-size:12px;word-break:break-all;background:#2a2b35;border-radius:6px;padding:10px;color:#ddd;margin:0 0 12px}
+
+.toast{position:fixed;left:50%;bottom:26px;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:#fff;color:#000;font-weight:700;padding:12px 18px;border-radius:8px;z-index:200;display:none;max-width:90%}
+.loading{padding:200px 4% 100px;text-align:center;color:var(--dim)}
+.spin{width:44px;height:44px;border:4px solid #333;border-top-color:var(--red);border-radius:50%;margin:0 auto 18px;-webkit-animation:sp 1s linear infinite;animation:sp 1s linear infinite}
+@-webkit-keyframes sp{to{-webkit-transform:rotate(360deg)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+footer{padding:30px 4% 50px;color:#777;font-size:13px;line-height:1.8;border-top:1px solid #1d1e25}
+footer a{color:#aaa;text-decoration:underline}
+
+@media(max-width:1000px){ .menu{display:none} .search{width:200px} }
+@media(max-width:700px){
+  .top{flex-wrap:wrap;padding:10px 3%}
+  .search{order:9;width:100%;margin:8px 0 0}
+  .tbtn.txt{display:none}
+  .billboard{height:70vh;min-height:420px}
+  .bb-cover{display:none}
+  .bb-info{width:92%;top:auto;bottom:140px}
+  .bb-title{font-size:30px}
+  .bb-desc{display:none}
+  .rows{margin-top:-70px}
+  .t{width:30vw;min-width:110px}
+  .grid .t{width:29vw;min-width:100px;margin-right:2.5vw}
+  .t:hover,.t:focus{-webkit-transform:none;transform:none}
+  .t:hover .name,.t:focus .name{display:block}
+  .t:hover .hov,.t:focus .hov{display:none}
+  .top10 .t{width:30vw;min-width:110px;margin-left:50px} .top10 .t .num{font-size:100px;left:-54px}
+  .top10 .t .num{font-size:100px}
+  .box{margin:0}
+  .box-hero{height:260px}
+  .box-hero .inner{left:18px;right:18px}
+  .box-hero h2{font-size:26px}
+  .box-body{padding:6px 18px 24px}
+  .cols{display:block}
+  .cols .main{padding:0}
+  .fbar{padding-top:120px}
+}
+</style>
+</head>
 <body>
 
-<header class="hdr" id="hdr">
-  <div class="hdr-in">
-    <a class="logo" href="#" id="home"><span class="dot"></span>Inovare<b>Store</b></a>
-    <nav class="nav" id="nav">
-      <a href="#" data-v="all" class="on">Início</a>
-      <a href="#" data-v="g">Jogos</a>
-      <a href="#" data-v="u">Updates</a>
-      <a href="#" data-v="d">DLCs</a>
-      <a href="#" data-v="ps2">PS2 no PS4</a>
-      <a href="#" data-v="fav">★ Favoritos</a>
-    </nav>
-    <label class="search"><span class="sr">Buscar</span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Buscar jogo ou CUSA..." autocomplete="off">
-      <div class="sugg" id="sugg"></div>
-    </label>
-    <button class="ib fwbtn" id="fwbtn" title="Meu firmware e preferências"><span>Meu PS4:</span><b id="fwlbl">—</b></button>
-    <button class="ib" id="mode" title="Tema claro/escuro">◐</button>
-  </div>
+<header class="top" id="top">
+  <a href="#" class="logo" id="home">INOVARE<small>STORE</small></a>
+  <nav class="menu" id="menu">
+    <a href="#" data-go="home" class="on" data-t="nav.home">Início</a>
+    <a href="#" data-go="ps4" data-t="nav.ps4">Jogos de PS4</a>
+    <a href="#" data-go="ps2" data-t="nav.ps2">PS2 no PS4</a>
+    <a href="#" data-go="dub" data-t="nav.dub">Dublados</a>
+    <a href="#" data-go="new" data-t="nav.new">Novidades</a>
+    <a href="#" data-go="list" data-t="nav.list">Minha lista</a>
+  </nav>
+  <span class="sp"></span>
+  <label class="search">
+    <span>⌕</span><input id="q" type="search" autocomplete="off" data-tp="search.ph">
+    <div class="sugg" id="sugg"></div>
+  </label>
+  <select class="lang" id="lang" aria-label="Idioma">
+    <option value="pt">Português</option><option value="es">Español</option><option value="en">English</option>
+  </select>
+  <button class="tbtn donate" id="btnDonate" data-t="donate.btn">♥ Apoiar</button>
+  <button class="tbtn txt" id="btnAccount" data-t="acc.btn">Entrar</button>
 </header>
 
-<section class="hero" id="hero" style="display:none">
-  <div class="hero-stage" id="heroStage"></div>
-  <div class="thumbs" id="thumbs"></div>
-</section>
+<div id="app"><div class="loading"><div class="spin"></div><span data-t="loading">Carregando catálogo…</span></div></div>
 
-<main class="wrap">
-  <div class="quick" id="quick"></div>
-  <div id="shelves"></div>
-
-  <div class="filters" id="filters">
-    <h1 id="title">Catálogo</h1>
-    <select class="chip" id="fType" aria-label="Tipo">
-      <option value="all">Tudo</option>
-      <option value="g">Com jogo</option>
-      <option value="u">Com update</option>
-      <option value="d">Com DLC</option>
-      <option value="fav">Favoritos</option>
-    </select>
-    <select class="chip" id="fOrig" aria-label="Origem">
-      <option value="all">PS4 + PS2 + PC</option>
-      <option value="ps4">Só jogos de PS4</option>
-      <option value="ps2">PS2 convertidos para PS4</option>
-      <option value="pc">PC convertidos para PS4</option>
-    </select>
-    <select class="chip" id="fLang" aria-label="Idioma">
-      <option value="all">Qualquer idioma</option>
-      <option value="d">Dublado em português (PT-BR)</option>
-      <option value="l">Menus e legendas em português (PT-BR)</option>
-      <option value="dl">Dublado ou legendado em PT-BR</option>
-      <option value="t">Português de Portugal (PT-PT)</option>
-      <option value="p">Patch de tradução BR</option>
-    </select>
-    <select class="chip" id="fGen" aria-label="Gênero"><option value="all">Todos os gêneros</option></select>
-    <select class="chip" id="fFw" aria-label="Firmware"></select>
-    <select class="chip" id="fReg" aria-label="Região">
-      <option value="all">Qualquer região</option><option>EUR</option><option>USA</option><option>JPN</option><option>ASIA</option>
-    </select>
-    <select class="chip" id="fSrv" aria-label="Servidor"><option value="all">Qualquer servidor</option></select>
-    <select class="chip" id="fSort" aria-label="Ordem">
-      <option value="az">A → Z</option>
-      <option value="upd">Atualizados recentemente</option>
-      <option value="new">Lançamento mais novo</option>
-      <option value="old">Lançamento mais antigo</option>
-      <option value="big">Maiores</option>
-      <option value="small">Menores</option>
-    </select>
-    <div class="toggles">
-      <button class="chip" id="tPkg" title="Só jogos com pelo menos um link que baixa o arquivo .pkg direto (sem .rar)">📦 Só .pkg direto</button>
-      <button class="chip" id="tMp">👥 Multijogador</button>
-      <button class="chip" id="tYt">▶ Com trailer</button>
-      <button class="chip" id="tNew" title="Esconde jogos que só existem na base antiga, com muitos links quebrados">✔ Só links atualizados</button>
-      <button class="clear" id="clear">Limpar filtros</button>
-      <span class="count" id="count"></span>
-      <span class="viewbtns"><button class="ib" id="vGrid" title="Grade">▦</button><button class="ib" id="vList" title="Lista">☰</button></span>
-    </div>
-  </div>
-
-  <div id="list"><div class="note"><div class="spin"></div>Carregando catálogo…</div></div>
-  <div class="pager" id="pager"></div>
-</main>
-
-<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="modal"></div>
 <div class="toast" id="toast"></div>
-<button class="ib totop" id="totop" title="Voltar ao topo">↑</button>
 
 <footer>
-  <b>Inovare Desbloqueio</b> · <span id="gerado"></span><br>
-  Catálogo montado a partir de páginas públicas da comunidade PS4. Os arquivos ficam em servidores de terceiros; baixe por sua conta e risco.
+  <b style="color:#ddd">Inovare Desbloqueio</b> · <span id="stats"></span><br>
+  <span data-t="foot.1">Catálogo montado a partir de páginas públicas da comunidade PS4. Os arquivos ficam em servidores de terceiros.</span><br>
+  <span data-t="foot.2">Gostou? Apoie o projeto:</span> <a href="#" id="footDonate">Pix</a> · <span data-t="foot.dev">Feito por Emerson Dev</span>
 </footer>
 
 <script>
 (function(){
 "use strict";
+var VERSION = "4";
 var CATALOG = "catalogo.json", DESCS = "descricoes.json";
-var CACHE_KEY = "inv-cat-v3";
-var PER = 48;
+var CACHE = "inv-cat-v4";
+var PIX = "00020126360014br.gov.bcb.pix0114+55919840742475204000053039865802BR5914EMERSON JOSIEL6006BRASIL62070503***6304EE64";
+var PIX_KEY = "(91) 98407-4247";
+var PIX_NAME = "Emerson Josiel";
 var FWS = ["5.05","6.72","7.02","7.55","8.00","9.00","10.00","11.00","12.02","13.00","14.02"];
-var LNAME = {"pt-br":"Português (Brasil)","pt":"Português (Portugal)","en":"Inglês","es":"Espanhol","fr":"Francês","de":"Alemão","it":"Italiano","ja":"Japonês","ru":"Russo","zh":"Chinês","ko":"Coreano","pl":"Polonês","nl":"Holandês","ar":"Árabe","tr":"Turco"};
-var KIND = {g:"Jogo", u:"Updates", d:"DLCs", x:"Extras"};
 
-var d = document, $ = function(s,r){return (r||d).querySelector(s);}, $$ = function(s,r){return Array.prototype.slice.call((r||d).querySelectorAll(s));};
-var esc = function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
-var store = {
-  get:function(k,def){try{var v=localStorage.getItem(k);return v===null?def:JSON.parse(v);}catch(e){return def;}},
-  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+/* ---------------- textos (pt / es / en) ---------------- */
+var I18N = {
+ pt:{ "nav.home":"Início","nav.ps4":"Jogos de PS4","nav.ps2":"PS2 no PS4","nav.dub":"Dublados","nav.new":"Novidades","nav.list":"Minha lista",
+  "search.ph":"Títulos, CUSA…","donate.btn":"♥ Apoiar","acc.btn":"Entrar","loading":"Carregando catálogo…",
+  "foot.1":"Catálogo montado a partir de páginas públicas da comunidade PS4. Os arquivos ficam em servidores de terceiros.","foot.2":"Gostou? Apoie o projeto:","foot.dev":"Feito por Emerson Dev",
+  "ps4":"PS4","ps2":"PS2 → PS4","pc":"PC → PS4","dub":"Dublado PT-BR","leg":"Legendas PT-BR","ptpt":"Português PT","upd":"Tem update","dlc":"Tem DLC","pkg":".pkg direto",
+  "bb.kicker":"Destaque","bb.play":"▶ Baixar","bb.more":"ⓘ Mais informações","btn.list":"＋ Minha lista","btn.inlist":"✓ Na minha lista",
+  "row.top":"Top 10 atualizados","row.cont":"Continuar de onde parou","row.list":"Minha lista","row.dub":"Dublados em português","row.leg":"Com legendas em português",
+  "row.ps2":"Clássicos do PS2 que rodam no PS4","row.pkg":"Prontos para instalar (.pkg direto)","row.mp":"Para jogar com amigos","row.new":"Lançamentos mais novos","row.light":"Jogos leves (até 2 GB)",
+  "row.gen":"%s","row.all":"Ver tudo ›",
+  "f.title":"Explorar","f.sub":"Combine os filtros como quiser. Eles se somam.","f.plat":"Plataforma","f.lang":"Idioma","f.gen":"Gênero","f.more":"Mais","f.fw":"Firmware","f.sort":"Ordem",
+  "f.fwall":"Qualquer firmware","f.runs":"Roda no %s","f.mp":"Multijogador","f.yt":"Com trailer","f.fresh":"Links atualizados",
+  "s.upd":"Atualizados recentemente","s.az":"A → Z","s.new":"Lançamento mais novo","s.big":"Maiores","s.small":"Menores",
+  "f.count":"%s jogos","f.clear":"Limpar tudo","f.more2":"Mostrar mais","f.empty":"Nenhum jogo com essa combinação de filtros.",
+  "m.voice":"Dublagem (voz)","m.screen":"Menus e legendas","m.notinf":"não informado","m.nopt":"Sem português","m.version":"Versões","m.by":"por",
+  "m.files":"Downloads","m.game":"Jogo","m.update":"Updates","m.dlc":"DLCs","m.extra":"Extras","m.pw":"Senha dos arquivos:","m.copy":"Copiar","m.copied":"Copiado!",
+  "m.runs":"Roda no seu %s","m.needs":"Precisa de %s","m.old":"Este jogo só está na base antiga (parada desde jan/2026). Muitos links podem estar fora do ar.",
+  "m.hint":"PKG = instala direto no PS4. RAR = precisa extrair no PC antes (com a senha). Se um link falhar, tente outro servidor.",
+  "m.similar":"Títulos semelhantes","m.genres":"Gêneros:","m.release":"Lançamento:","m.updated":"Links atualizados em:","m.size":"Tamanho:","m.region":"Região:","m.origin":"Origem:",
+  "m.trailer":"▶ Trailer","m.share":"🔗 Compartilhar","m.tr":"Tradução automática do texto original em inglês.","m.loaddesc":"Carregando descrição…","m.fw":"Firmware mínimo:",
+  "o.ps4":"Jogo de PS4","o.ps2":"Jogo de PS2 convertido para rodar no PS4","o.pc":"Jogo de PC convertido para rodar no PS4","mp":"Multijogador",
+  "acc.title":"Sua conta neste aparelho","acc.txt":"Sua lista, seu firmware e seu idioma ficam salvos neste navegador, sem precisar de cadastro. Para levar para outro aparelho (celular, PS4, PC), copie o código abaixo e cole no outro.",
+  "acc.name":"Seu nome (opcional)","acc.fw":"Firmware do seu PS4","acc.srv":"Servidor preferido","acc.any":"Qualquer","acc.code":"Código da sua conta","acc.copy":"Copiar código","acc.paste":"Colar código de outro aparelho","acc.load":"Carregar","acc.ok":"Conta carregada!","acc.bad":"Código inválido","acc.saved":"Salvo","acc.hello":"Olá, %s",
+  "don.title":"Apoie o Inovare","don.txt":"O Inovare é gratuito. Se ele te ajudou, considere um Pix de qualquer valor. Ajuda a manter a loja e o desbloqueio atualizados.","don.key":"Chave Pix (celular):","don.name":"Nome:","don.copy":"Copiar Pix copia e cola","don.copykey":"Copiar chave","don.scan":"Aponte a câmera do app do banco para o QR Code","don.thanks":"Obrigado pelo apoio! ♥",
+  "fav.add":"Adicionado à sua lista","fav.del":"Removido da sua lista","list.empty":"Sua lista está vazia. Passe o mouse num jogo e toque em ＋ para guardar.",
+  "t.update":"Update","t.dlc":"DLC" },
+ es:{ "nav.home":"Inicio","nav.ps4":"Juegos de PS4","nav.ps2":"PS2 en PS4","nav.dub":"Doblados","nav.new":"Novedades","nav.list":"Mi lista",
+  "search.ph":"Títulos, CUSA…","donate.btn":"♥ Apoyar","acc.btn":"Entrar","loading":"Cargando catálogo…",
+  "foot.1":"Catálogo creado a partir de páginas públicas de la comunidad PS4. Los archivos están en servidores de terceros.","foot.2":"¿Te gustó? Apoya el proyecto:","foot.dev":"Hecho por Emerson Dev",
+  "ps4":"PS4","ps2":"PS2 → PS4","pc":"PC → PS4","dub":"Doblado PT-BR","leg":"Subtítulos PT-BR","ptpt":"Portugués PT","upd":"Con update","dlc":"Con DLC","pkg":".pkg directo",
+  "bb.kicker":"Destacado","bb.play":"▶ Descargar","bb.more":"ⓘ Más información","btn.list":"＋ Mi lista","btn.inlist":"✓ En mi lista",
+  "row.top":"Top 10 actualizados","row.cont":"Seguir donde lo dejaste","row.list":"Mi lista","row.dub":"Doblados al portugués","row.leg":"Con subtítulos en portugués",
+  "row.ps2":"Clásicos de PS2 que funcionan en PS4","row.pkg":"Listos para instalar (.pkg directo)","row.mp":"Para jugar con amigos","row.new":"Lanzamientos más nuevos","row.light":"Juegos ligeros (hasta 2 GB)",
+  "row.gen":"%s","row.all":"Ver todo ›",
+  "f.title":"Explorar","f.sub":"Combina los filtros como quieras. Se suman.","f.plat":"Plataforma","f.lang":"Idioma","f.gen":"Género","f.more":"Más","f.fw":"Firmware","f.sort":"Orden",
+  "f.fwall":"Cualquier firmware","f.runs":"Funciona en %s","f.mp":"Multijugador","f.yt":"Con tráiler","f.fresh":"Enlaces actualizados",
+  "s.upd":"Actualizados recientemente","s.az":"A → Z","s.new":"Lanzamiento más nuevo","s.big":"Más grandes","s.small":"Más pequeños",
+  "f.count":"%s juegos","f.clear":"Limpiar todo","f.more2":"Mostrar más","f.empty":"Ningún juego con esa combinación de filtros.",
+  "m.voice":"Doblaje (voz)","m.screen":"Menús y subtítulos","m.notinf":"no informado","m.nopt":"Sin portugués","m.version":"Versiones","m.by":"por",
+  "m.files":"Descargas","m.game":"Juego","m.update":"Updates","m.dlc":"DLCs","m.extra":"Extras","m.pw":"Contraseña de los archivos:","m.copy":"Copiar","m.copied":"¡Copiado!",
+  "m.runs":"Funciona en tu %s","m.needs":"Necesita %s","m.old":"Este juego solo está en la base antigua (detenida desde ene/2026). Muchos enlaces pueden no funcionar.",
+  "m.hint":"PKG = se instala directo en la PS4. RAR = hay que extraerlo en la PC antes (con la contraseña). Si un enlace falla, prueba otro servidor.",
+  "m.similar":"Títulos similares","m.genres":"Géneros:","m.release":"Lanzamiento:","m.updated":"Enlaces actualizados el:","m.size":"Tamaño:","m.region":"Región:","m.origin":"Origen:",
+  "m.trailer":"▶ Tráiler","m.share":"🔗 Compartir","m.tr":"Traducción automática del texto original en inglés.","m.loaddesc":"Cargando descripción…","m.fw":"Firmware mínimo:",
+  "o.ps4":"Juego de PS4","o.ps2":"Juego de PS2 convertido para PS4","o.pc":"Juego de PC convertido para PS4","mp":"Multijugador",
+  "acc.title":"Tu cuenta en este dispositivo","acc.txt":"Tu lista, tu firmware y tu idioma se guardan en este navegador, sin registro. Para llevarlos a otro dispositivo, copia el código y pégalo allí.",
+  "acc.name":"Tu nombre (opcional)","acc.fw":"Firmware de tu PS4","acc.srv":"Servidor preferido","acc.any":"Cualquiera","acc.code":"Código de tu cuenta","acc.copy":"Copiar código","acc.paste":"Pegar código de otro dispositivo","acc.load":"Cargar","acc.ok":"¡Cuenta cargada!","acc.bad":"Código inválido","acc.saved":"Guardado","acc.hello":"Hola, %s",
+  "don.title":"Apoya Inovare","don.txt":"Inovare es gratis. Si te ayudó, considera un Pix de cualquier valor.","don.key":"Clave Pix (celular):","don.name":"Nombre:","don.copy":"Copiar Pix copia y pega","don.copykey":"Copiar clave","don.scan":"Escanea el código QR con la app de tu banco","don.thanks":"¡Gracias por tu apoyo! ♥",
+  "fav.add":"Agregado a tu lista","fav.del":"Quitado de tu lista","list.empty":"Tu lista está vacía. Pasa el mouse sobre un juego y toca ＋ para guardarlo.",
+  "t.update":"Update","t.dlc":"DLC" },
+ en:{ "nav.home":"Home","nav.ps4":"PS4 games","nav.ps2":"PS2 on PS4","nav.dub":"Dubbed","nav.new":"New","nav.list":"My list",
+  "search.ph":"Titles, CUSA…","donate.btn":"♥ Support","acc.btn":"Sign in","loading":"Loading catalog…",
+  "foot.1":"Catalog built from public PS4 community pages. Files are hosted by third parties.","foot.2":"Like it? Support the project:","foot.dev":"Made by Emerson Dev",
+  "ps4":"PS4","ps2":"PS2 → PS4","pc":"PC → PS4","dub":"PT-BR dub","leg":"PT-BR subs","ptpt":"Portuguese PT","upd":"Has update","dlc":"Has DLC","pkg":"direct .pkg",
+  "bb.kicker":"Featured","bb.play":"▶ Download","bb.more":"ⓘ More info","btn.list":"＋ My list","btn.inlist":"✓ In my list",
+  "row.top":"Top 10 recently updated","row.cont":"Pick up where you left off","row.list":"My list","row.dub":"Dubbed in Portuguese","row.leg":"With Portuguese subtitles",
+  "row.ps2":"PS2 classics that run on PS4","row.pkg":"Ready to install (direct .pkg)","row.mp":"Play with friends","row.new":"Newest releases","row.light":"Small games (up to 2 GB)",
+  "row.gen":"%s","row.all":"See all ›",
+  "f.title":"Browse","f.sub":"Mix any filters you want. They add up.","f.plat":"Platform","f.lang":"Language","f.gen":"Genre","f.more":"More","f.fw":"Firmware","f.sort":"Sort",
+  "f.fwall":"Any firmware","f.runs":"Runs on %s","f.mp":"Multiplayer","f.yt":"Has trailer","f.fresh":"Updated links",
+  "s.upd":"Recently updated","s.az":"A → Z","s.new":"Newest release","s.big":"Largest","s.small":"Smallest",
+  "f.count":"%s games","f.clear":"Clear all","f.more2":"Show more","f.empty":"No games match these filters.",
+  "m.voice":"Voice (dub)","m.screen":"Menus & subtitles","m.notinf":"not listed","m.nopt":"No Portuguese","m.version":"Versions","m.by":"by",
+  "m.files":"Downloads","m.game":"Game","m.update":"Updates","m.dlc":"DLCs","m.extra":"Extras","m.pw":"Archive password:","m.copy":"Copy","m.copied":"Copied!",
+  "m.runs":"Runs on your %s","m.needs":"Needs %s","m.old":"This game is only in the old database (stopped Jan 2026). Many links may be down.",
+  "m.hint":"PKG = installs directly on PS4. RAR = extract on a PC first (with the password). If a link fails, try another host.",
+  "m.similar":"More like this","m.genres":"Genres:","m.release":"Release:","m.updated":"Links updated:","m.size":"Size:","m.region":"Region:","m.origin":"Origin:",
+  "m.trailer":"▶ Trailer","m.share":"🔗 Share","m.tr":"","m.loaddesc":"Loading description…","m.fw":"Minimum firmware:",
+  "o.ps4":"PS4 game","o.ps2":"PS2 game converted to run on PS4","o.pc":"PC game converted to run on PS4","mp":"Multiplayer",
+  "acc.title":"Your account on this device","acc.txt":"Your list, firmware and language are saved in this browser, no sign-up needed. To move them to another device, copy the code and paste it there.",
+  "acc.name":"Your name (optional)","acc.fw":"Your PS4 firmware","acc.srv":"Preferred host","acc.any":"Any","acc.code":"Your account code","acc.copy":"Copy code","acc.paste":"Paste a code from another device","acc.load":"Load","acc.ok":"Account loaded!","acc.bad":"Invalid code","acc.saved":"Saved","acc.hello":"Hi, %s",
+  "don.title":"Support Inovare","don.txt":"Inovare is free. If it helped you, consider a Pix of any amount (Brazil).","don.key":"Pix key (phone):","don.name":"Name:","don.copy":"Copy Pix code","don.copykey":"Copy key","don.scan":"Scan the QR code with your bank app","don.thanks":"Thanks for your support! ♥",
+  "fav.add":"Added to your list","fav.del":"Removed from your list","list.empty":"Your list is empty. Hover a game and tap ＋ to save it.",
+  "t.update":"Update","t.dlc":"DLC" }
 };
-function has(s, c){ return String(s||"").indexOf(c) >= 0; }
+var GEN_I18N = {
+ es:{"Ação":"Acción","Aventura":"Aventura","RPG":"RPG","Estratégia":"Estrategia","Tiro":"Disparos","Simulação":"Simulación","Plataforma":"Plataformas","Puzzle":"Puzle","Terror":"Terror","Corrida":"Carreras","Indie":"Indie","Família":"Familia","Esporte":"Deportes","Luta":"Lucha","Arcade":"Arcade","Música":"Música","Furtivo":"Sigilo"},
+ en:{"Ação":"Action","Aventura":"Adventure","RPG":"RPG","Estratégia":"Strategy","Tiro":"Shooter","Simulação":"Simulation","Plataforma":"Platformer","Puzzle":"Puzzle","Terror":"Horror","Corrida":"Racing","Indie":"Indie","Família":"Family","Esporte":"Sports","Luta":"Fighting","Arcade":"Arcade","Música":"Music","Furtivo":"Stealth"}
+};
+var LNAME = {
+ pt:{"pt-br":"Português (Brasil)","pt":"Português (Portugal)","en":"Inglês","es":"Espanhol","fr":"Francês","de":"Alemão","it":"Italiano","ja":"Japonês","ru":"Russo","zh":"Chinês","ko":"Coreano","pl":"Polonês","nl":"Holandês","ar":"Árabe","tr":"Turco"},
+ es:{"pt-br":"Portugués (Brasil)","pt":"Portugués (Portugal)","en":"Inglés","es":"Español","fr":"Francés","de":"Alemán","it":"Italiano","ja":"Japonés","ru":"Ruso","zh":"Chino","ko":"Coreano","pl":"Polaco","nl":"Neerlandés","ar":"Árabe","tr":"Turco"},
+ en:{"pt-br":"Portuguese (Brazil)","pt":"Portuguese (Portugal)","en":"English","es":"Spanish","fr":"French","de":"German","it":"Italian","ja":"Japanese","ru":"Russian","zh":"Chinese","ko":"Korean","pl":"Polish","nl":"Dutch","ar":"Arabic","tr":"Turkish"}
+};
 
-var CAT = null, ALL = [], BYID = {}, view = [], page = 1, DESC = null;
-var COVER_BASE = "";
-var prefs = store.get("inv-prefs", {fw:"", srv:"", light:false, list:false, pkg:false});
-var favs = store.get("inv-favs", {});
-var BLANK = {v:"all", orig:"all", lang:"all", gen:"all", reg:"all", srv:"all", sort:"az", q:"", pkg:false, mp:false, yt:false, nw:false};
-var state = copyOf(BLANK);
-state.fw = prefs.fw || "all"; state.pkg = !!prefs.pkg;
-var webpOK = true;
+/* ---------------- utilidades ---------------- */
+var d = document;
+function $(s,r){ return (r||d).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||d).querySelectorAll(s)); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function has(s,c){ return String(s||"").indexOf(c)>=0; }
+var store = {
+  get:function(k,def){ try{ var v=localStorage.getItem(k); return v===null?def:JSON.parse(v); }catch(e){ return def; } },
+  set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+function norm(s){ s=String(s||"").toLowerCase(); if (s.normalize) s=s.normalize("NFD").replace(/[̀-ͯ]/g,""); return s.replace(/[^a-z0-9]+/g," ").trim(); }
+function sizeMB(s){ var m=String(s||"").replace(",",".").match(/([\d.]+)\s*(GB|MB|KB|G|M)/i); if(!m) return 0; var n=parseFloat(m[1]),u=m[2].toUpperCase().charAt(0); return u==="G"?n*1024:u==="K"?n/1024:n; }
+function fwTxt(f){ return f ? f.toFixed(2)+"+" : ""; }
+function dateFmt(s){ if(!s) return ""; var p=s.split("-"); return LANG==="en" ? p[1]+"/"+p[2]+"/"+p[0] : p[2]+"/"+p[1]+"/"+p[0]; }
+function year(s){ return s ? s.slice(0,4) : ""; }
+function xhr(url, ok, fail){ var x=new XMLHttpRequest(); x.open("GET",url,true); x.onload=function(){ if(x.status===200){ try{ ok(JSON.parse(x.responseText)); }catch(e){ if(fail) fail(); } } else if(fail) fail(); }; x.onerror=function(){ if(fail) fail(); }; x.send(); }
+function toast(m){ var t=$("#toast"); t.textContent=m; t.style.display="block"; clearTimeout(toast.h); toast.h=setTimeout(function(){ t.style.display="none"; },2600); }
+function copy(txt,msg){ var ok=false,ta=d.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; d.body.appendChild(ta); ta.select(); try{ ok=d.execCommand("copy"); }catch(e){} d.body.removeChild(ta); toast(ok?(msg||T("m.copied")):txt); }
 
-function copyOf(o){ var r={}; for (var k in o) r[k]=o[k]; return r; }
-function norm(s){
-  s = String(s||"").toLowerCase();
-  if (s.normalize) s = s.normalize("NFD").replace(/[̀-ͯ]/g,"");
-  return s.replace(/[^a-z0-9]+/g," ").trim();
+/* ---------------- idioma: escolhido pelo usuário ou detectado pelo navegador/país ---------------- */
+function detectLang(){
+  var l = (navigator.languages && navigator.languages[0]) || navigator.language || navigator.userLanguage || "pt";
+  l = l.toLowerCase();
+  if (l.indexOf("pt")===0) return "pt";
+  if (l.indexOf("es")===0) return "es";
+  if (l.indexOf("en")===0) return "en";
+  return "pt";
 }
-function sizeMB(s){
-  var m = String(s||"").replace(",",".").match(/([\d.]+)\s*(GB|MB|KB|G|M)/i); if(!m) return 0;
-  var n = parseFloat(m[1]), u = m[2].toUpperCase();
-  return u.charAt(0)==="G" ? n*1024 : u.charAt(0)==="K" ? n/1024 : n;
-}
-function coverURL(g, w){
-  if(!g.c) return "";
-  var u = /^https?:/.test(g.c) ? g.c : COVER_BASE + g.c;
-  if(!webpOK && /\.webp(\?|$)/i.test(u)) return "https://wsrv.nl/?url=" + encodeURIComponent(u.replace(/^https?:\/\//,"")) + "&w=" + (w||300) + "&output=jpg&q=80";
-  return u;
-}
-function fwOK(fw){ var my = parseFloat(prefs.fw); return !my || !fw || fw <= my + 0.001; }
-function fwTxt(fw){ return fw ? (fw.toFixed(2) + "+") : ""; }
-function dateBR(s){ return s ? s.split("-").reverse().join("/") : ""; }
-function toast(msg){ var t=$("#toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toast.t); toast.t=setTimeout(function(){t.style.display="none";},2800); }
-function testWebp(cb){
-  var img = new Image();
-  img.onload = function(){ cb(img.width > 0); };
-  img.onerror = function(){ cb(false); };
-  img.src = "data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==";
-}
-function xhr(url, ok, fail){
-  var x = new XMLHttpRequest(); x.open("GET", url, true);
-  x.onload = function(){ if (x.status===200){ try{ ok(JSON.parse(x.responseText)); }catch(e){ fail&&fail(); } } else fail&&fail(); };
-  x.onerror = function(){ fail&&fail(); }; x.send();
+var ACC = store.get("inv-acc", null) || {};
+var LANG = ACC.lang || detectLang();
+function T(k, a){ var s = (I18N[LANG] && I18N[LANG][k]); if (s==null) s = I18N.pt[k]; if (s==null) s = k; return a!=null ? s.replace("%s", a) : s; }
+function G(name){ return (GEN_I18N[LANG] && GEN_I18N[LANG][name]) || name; }
+function applyStatic(){
+  d.documentElement.lang = LANG==="pt" ? "pt-BR" : LANG;
+  $$("[data-t]").forEach(function(el){ el.textContent = T(el.getAttribute("data-t")); });
+  $$("[data-tp]").forEach(function(el){ el.setAttribute("placeholder", T(el.getAttribute("data-tp"))); });
+  $("#lang").value = LANG;
+  $("#btnAccount").textContent = ACC.name ? T("acc.hello", ACC.name.split(" ")[0]) : T("acc.btn");
 }
 
-/* ---------- catálogo ---------- */
+/* ---------------- conta (local, sem servidor) ---------------- */
+function saveAcc(){ ACC.lang = LANG; store.set("inv-acc", ACC); }
+ACC.list = ACC.list || store.get("inv-favs", {}) || {};
+ACC.seen = ACC.seen || store.get("inv-seen", []) || [];
+ACC.fw = ACC.fw || (store.get("inv-prefs", {}) || {}).fw || "";
+ACC.srv = ACC.srv || (store.get("inv-prefs", {}) || {}).srv || "";
+function accCode(){ var o={n:ACC.name||"",f:ACC.fw||"",s:ACC.srv||"",l:LANG,L:Object.keys(ACC.list||{})}; return "INV1-" + btoa(unescape(encodeURIComponent(JSON.stringify(o)))); }
+function loadCode(c){
+  c = String(c||"").trim().replace(/^INV1-/,"");
+  var o = JSON.parse(decodeURIComponent(escape(atob(c))));
+  ACC.name=o.n||""; ACC.fw=o.f||""; ACC.srv=o.s||""; if(o.l) LANG=o.l;
+  ACC.list={}; (o.L||[]).forEach(function(id){ ACC.list[id]=1; });
+  saveAcc();
+}
+function fwOK(fw){ var my=parseFloat(ACC.fw); return !my || !fw || fw<=my+0.001; }
+
+/* ---------------- catálogo ---------------- */
+var CAT=null, ALL=[], BYID={}, COVER="", DESC={};
+function cover(g,w){ if(!g.c) return ""; return /^https?:/.test(g.c) ? g.c : COVER+g.c; }
 function prepare(cat){
-  CAT = cat; COVER_BASE = cat.capa || ""; ALL = cat.jogos; BYID = {};
+  CAT=cat; COVER=cat.capa||""; ALL=cat.jogos; BYID={};
   for (var i=0;i<ALL.length;i++){
-    var g = ALL[i];
-    BYID[g.i] = g;
-    g.q = norm(g.n) + " " + (g.V||[]).map(function(v){return (v.c||"").toLowerCase();}).join(" ");
+    var g=ALL[i]; BYID[g.i]=g;
+    g.q = norm(g.n)+" "+g.V.map(function(v){ return (v.c||"").toLowerCase(); }).join(" ");
     g.mb = sizeMB(g.s);
-    g.srvs = {};
-    for (var a=0;a<g.V.length;a++) for (var b=0;b<g.V[a].k.length;b++) for (var c=0;c<g.V[a].k[b][3].length;c++) g.srvs[g.V[a].k[b][3][c][0]] = 1;
+    g.srvs={};
+    for (var a=0;a<g.V.length;a++) for (var b=0;b<g.V[a].k.length;b++) for (var c=0;c<g.V[a].k[b][3].length;c++) g.srvs[g.V[a].k[b][3][c][0]]=1;
   }
-  var nw = ALL.filter(function(g){return !g.fx;}).length;
-  $("#gerado").textContent = ALL.length.toLocaleString("pt-BR") + " jogos · " + (cat.links||0).toLocaleString("pt-BR") + " links · " + nw.toLocaleString("pt-BR") + " com links atualizados · banco gerado em " + (cat.gerado||"");
-  buildFilters(); buildQuick(); buildHero(); buildShelves(); applyHash(true); apply(true);
-  if (/^#jogo=/.test(location.hash)) openGame(decodeURIComponent(location.hash.slice(6)));
+  var fresh = ALL.filter(function(g){ return !g.fx; }).length;
+  $("#stats").textContent = ALL.length.toLocaleString() + " · " + (cat.links||0).toLocaleString() + " links · " + (cat.gerado||"");
+  route();
 }
 function load(){
-  var cached = store.get(CACHE_KEY, null);
-  if (cached && cached.jogos) prepare(cached);
-  xhr(CATALOG + "?v=" + Math.floor(Date.now()/36e5), function(cat){
-    if (!cached || cached.gerado !== cat.gerado) { store.set(CACHE_KEY, cat); prepare(cat); }
-  }, function(){
-    if(!CAT) $("#list").innerHTML = '<div class="note">Não consegui baixar o catálogo.<br>Confira a internet e <a href="" style="color:var(--accent)">tente de novo</a>.</div>';
+  var c = store.get(CACHE, null);
+  if (c && c.jogos) prepare(c);
+  xhr(CATALOG+"?v="+Math.floor(Date.now()/36e5), function(cat){ if(!c || c.gerado!==cat.gerado){ store.set(CACHE,cat); prepare(cat); } },
+    function(){ if(!CAT) $("#app").innerHTML='<div class="loading">Não consegui baixar o catálogo. <a href="" style="color:#fff;text-decoration:underline">Tentar de novo</a></div>'; });
+}
+
+/* descrição: original em inglês; traduzida na hora (pt/es) e guardada no aparelho */
+var DESC_LOADED=false;
+function getDesc(id, cb){
+  function go(){
+    var en = DESC[id]; if (!en) return cb("", false);
+    if (LANG==="en") return cb(en, false);
+    var key = "inv-tr-"+LANG+"-"+id, cached = store.get(key, null);
+    if (cached) return cb(cached, true);
+    cb(en, false, true);
+    var x = new XMLHttpRequest();
+    x.open("GET","https://api.mymemory.translated.net/get?langpair=en|"+(LANG==="pt"?"pt-BR":LANG)+"&de=inovare.store@gmail.com&q="+encodeURIComponent(en.slice(0,490)),true);
+    x.onload=function(){ try{ var r=JSON.parse(x.responseText); var t=r.responseData && r.responseData.translatedText; if (t && !/MYMEMORY WARNING|QUERY LENGTH/i.test(t)){ store.set(key,t); cb(t,true); } }catch(e){} };
+    x.send();
+  }
+  if (DESC_LOADED) return go();
+  xhr(DESCS+"?v="+encodeURIComponent(CAT.gerado||""), function(o){ DESC=o; DESC_LOADED=true; go(); }, function(){ DESC_LOADED=true; go(); });
+}
+
+/* ---------------- selos ---------------- */
+function platPill(g){ return g.o==="ps2" ? '<span class="pl ps2">'+T("ps2")+'</span>' : g.o==="pc" ? '<span class="pl pc">'+T("pc")+'</span>' : '<span class="pl ps4">'+T("ps4")+'</span>'; }
+function langPill(g){ return has(g.pt,"d") ? '<span class="pl dub">'+T("dub")+'</span>' : has(g.pt,"l") ? '<span class="pl leg">'+T("leg")+'</span>' : has(g.pt,"t") ? '<span class="pl ptpt">'+T("ptpt")+'</span>' : ""; }
+function extraPills(g){ return (has(g.t,"u")?'<span class="pl upd">'+T("upd")+'</span>':"") + (has(g.t,"d")?'<span class="pl dlc">'+T("dlc")+'</span>':"") + (g.pk?'<span class="pl pkg">'+T("pkg")+'</span>':""); }
+
+/* ---------------- cartão ---------------- */
+function tile(g, n){
+  var c = cover(g,300), inList = !!ACC.list[g.i];
+  var gen = (g.gen||[]).slice(0,3).map(G).join(" • ");
+  return '<div class="t" tabindex="0" data-id="'+esc(g.i)+'">'
+   + (n ? '<span class="num">'+n+'</span>' : '')
+   + '<div class="poster">'+(c?'<img loading="lazy" src="'+esc(c)+'" alt="" onerror="imgFail(this)">':'')+(c?'':'<div class="ph">'+esc(g.n)+'</div>')
+   + '<div class="corner">'+platPill(g)+langPill(g)+'</div></div>'
+   + '<div class="name">'+esc(g.n)+'</div>'
+   + '<div class="hov"><div class="acts"><button class="circ w" data-open="'+esc(g.i)+'" title="'+esc(T("bb.play"))+'">▶</button>'
+   + '<button class="circ'+(inList?" on":"")+'" data-fav="'+esc(g.i)+'" title="'+esc(T(inList?"btn.inlist":"btn.list"))+'">'+(inList?"✓":"＋")+'</button>'
+   + '<button class="circ" data-open="'+esc(g.i)+'" style="margin-left:auto" title="'+esc(T("bb.more"))+'">⌄</button></div>'
+   + '<div class="ln" style="font-weight:800">'+esc(g.n)+'</div>'
+   + '<div class="ln">'+(g.f?'<span class="'+(ACC.fw&&fwOK(g.f)?"match":"")+'">'+(ACC.fw&&fwOK(g.f)?"✔ ":"")+'FW '+fwTxt(g.f)+'</span> · ':'')+esc(g.s||"")+(g.d?' · '+year(g.d):'')+'</div>'
+   + '<div class="ln">'+platPill(g)+langPill(g)+extraPills(g)+'</div>'
+   + (gen?'<div class="ln" style="color:#bbb">'+esc(gen)+'</div>':'')
+   + '</div></div>';
+}
+
+/* ---------------- destaque grande ---------------- */
+var bbTimer=null, bbList=[], bbI=0, bbLock=false;
+function billboardHTML(){ return '<section class="billboard" id="bb"><div class="bb-img blur" id="bbImg"></div><div class="bb-shade"></div><div class="bb-cover" id="bbCover"></div><div class="bb-info" id="bbInfo"></div></section>'; }
+function showBB(g){
+  if (!g || !$("#bb")) return;
+  var c = cover(g,800);
+  var img = new Image(); img.onload=function(){ $("#bbImg").style.backgroundImage="url('"+img.src+"')"; }; img.onerror=function(){ imgFail(img); }; img.src=c;
+  $("#bbCover").innerHTML = c ? '<img src="'+esc(c)+'" alt="" onerror="imgFail(this)">' : "";
+  var inList = !!ACC.list[g.i];
+  $("#bbInfo").innerHTML = '<div class="bb-kicker">'+T("bb.kicker")+'</div><h1 class="bb-title">'+esc(g.n)+'</h1>'
+    + '<div class="bb-meta">'+platPill(g)+langPill(g)+(g.f?'<span class="'+(ACC.fw&&fwOK(g.f)?"match":"")+'">FW '+fwTxt(g.f)+'</span>':'')+(g.d?'<span>'+year(g.d)+'</span>':'')+(g.s?'<span>'+esc(g.s)+'</span>':'')
+    + (g.gen?'<span>'+esc(g.gen.map(G).join(" • "))+'</span>':'')+'</div>'
+    + '<p class="bb-desc" id="bbDesc"></p>'
+    + '<div class="bb-actions"><button class="btn play" data-open="'+esc(g.i)+'">'+T("bb.play")+'</button><button class="btn more" data-open="'+esc(g.i)+'">'+T("bb.more")+'</button>'
+    + '<button class="btn more" data-fav="'+esc(g.i)+'">'+T(inList?"btn.inlist":"btn.list")+'</button></div>';
+  if (g.ds) getDesc(g.i, function(t){ var p=$("#bbDesc"); if(p && $("#bbInfo").innerHTML.indexOf(esc(g.n))>=0) p.textContent = t.length>260 ? t.slice(0,260)+"…" : t; });
+}
+function startBB(list){
+  bbList=list; bbI=0; showBB(list[0]); clearInterval(bbTimer);
+  bbTimer=setInterval(function(){ if (bbLock || d.hidden || !$("#bb")) return; bbI=(bbI+1)%bbList.length; showBB(bbList[bbI]); }, 9000);
+}
+
+/* ---------------- fileiras ---------------- */
+function rowHTML(title, items, go, top10){
+  if (!items.length) return "";
+  return '<section class="row'+(top10?" top10":"")+'"><div class="row-h"><h2>'+esc(title)+'</h2>'+(go?'<a href="#'+go+'">'+T("row.all")+'</a>':'')+'</div>'
+   + '<div class="slider"><button class="nav l" aria-label="‹">‹</button><div class="track">'
+   + items.map(function(g,i){ return tile(g, top10 ? i+1 : 0); }).join("")
+   + '</div><button class="nav r" aria-label="›">›</button></div></section>';
+}
+function wireRows(root){
+  $$(".slider", root).forEach(function(sl){
+    var tr=$(".track",sl), l=$(".nav.l",sl), r=$(".nav.r",sl);
+    function upd(){ var max=tr.scrollWidth-tr.clientWidth-4; l.disabled = tr.scrollLeft<=4; r.disabled = tr.scrollLeft>=max; }
+    l.onclick=function(){ tr.scrollLeft -= tr.clientWidth*0.9; setTimeout(upd,450); };
+    r.onclick=function(){ tr.scrollLeft += tr.clientWidth*0.9; setTimeout(upd,450); };
+    tr.addEventListener("scroll", upd); upd();
   });
 }
-function loadDescs(cb){
-  if (DESC) return cb();
-  xhr(DESCS + "?v=" + (CAT && CAT.gerado ? encodeURIComponent(CAT.gerado) : "1"), function(x){ DESC = x; cb(); }, function(){ DESC = {}; cb(); });
-}
-
-/* ---------- filtros ---------- */
-function count(f){ var n=0; for (var i=0;i<ALL.length;i++) if (f(ALL[i])) n++; return n; }
-function buildFilters(){
-  $("#fFw").innerHTML = '<option value="all">Qualquer firmware</option>' + FWS.map(function(f){return '<option value="'+f+'">Roda no '+f+'</option>';}).join("");
-  $("#fFw").value = state.fw;
-  var gc = {}; ALL.forEach(function(g){ (g.gen||[]).forEach(function(x){ gc[x]=(gc[x]||0)+1; }); });
-  $("#fGen").innerHTML = '<option value="all">Todos os gêneros</option>' + Object.keys(gc).sort().map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+' ('+gc[x]+')</option>';}).join("");
-  var sc = {}; ALL.forEach(function(g){ for (var s in g.srvs) sc[s]=(sc[s]||0)+1; });
-  $("#fSrv").innerHTML = '<option value="all">Qualquer servidor</option>' + Object.keys(sc).filter(function(s){return sc[s]>=10;}).sort(function(a,b){return sc[b]-sc[a];}).map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+' ('+sc[s]+')</option>';}).join("");
-  $("#fwlbl").textContent = prefs.fw || "definir";
-  syncControls();
-}
-function buildQuick(){
-  var items = [
-    ["BR","Dublados em PT-BR","lang","d", count(function(g){return has(g.pt,"d");})],
-    ["BR","Legendas e menus PT-BR","lang","l", count(function(g){return has(g.pt,"l");})],
-    ["🕹️","PS2 no PS4","orig","ps2", count(function(g){return g.o==="ps2";})],
-    ["💻","PC no PS4","orig","pc", count(function(g){return g.o==="pc";})],
-    ["📦","Com .pkg direto","pkg",true, count(function(g){return g.pk;})],
-    ["👥","Multijogador","mp",true, count(function(g){return g.mp;})]
-  ];
-  $("#quick").innerHTML = items.map(function(x,i){ return '<a href="#" class="qk" data-qk="'+i+'"><span class="ic'+(x[0]==="BR"?" br":"")+'">'+x[0]+'</span>'+esc(x[1])+'<span class="n">'+x[4]+'</span></a>'; }).join("");
-  $$("[data-qk]").forEach(function(a){ a.onclick=function(e){ e.preventDefault(); var x=items[+a.getAttribute("data-qk")]; state=copyOf(BLANK); state.fw=prefs.fw||"all"; state[x[2]]=x[3]; apply(); scrollToList(); }; });
-}
-function passes(g){
-  if (state.v==="fav" && !favs[g.i]) return false;
-  if (state.v==="ps2" && g.o!=="ps2") return false;
-  if ((state.v==="g"||state.v==="u"||state.v==="d") && !has(g.t,state.v)) return false;
-  if (state.orig!=="all"){ if (state.orig==="ps4" ? !!g.o : g.o!==state.orig) return false; }
-  if (state.lang!=="all"){
-    if (state.lang==="dl"){ if (!has(g.pt,"d") && !has(g.pt,"l")) return false; }
-    else if (!has(g.pt,state.lang)) return false;
-  }
-  if (state.gen!=="all" && (g.gen||[]).indexOf(state.gen)<0) return false;
-  if (state.fw!=="all"){ var my=parseFloat(state.fw); if (g.f && g.f > my + 0.001) return false; }
-  if (state.reg!=="all" && !has(g.r, state.reg)) return false;
-  if (state.srv!=="all" && !g.srvs[state.srv]) return false;
-  if (state.pkg && !g.pk) return false;
-  if (state.mp && !g.mp) return false;
-  if (state.yt && !g.yt) return false;
-  if (state.nw && g.fx) return false;
-  if (state.q){ var w = norm(state.q).split(" "); for (var i=0;i<w.length;i++) if (g.q.indexOf(w[i])<0) return false; }
-  return true;
-}
-function isFiltering(){
-  for (var k in BLANK) if (k!=="sort" && state[k]!==BLANK[k] && !(k==="pkg" && state.pkg===!!prefs.pkg)) return true;
-  return false;
-}
-function apply(keepPage){
-  view = ALL.filter(passes);
-  var s = state.sort;
-  if (s==="new") view.sort(function(a,b){return (b.d||"").localeCompare(a.d||"");});
-  else if (s==="old") view.sort(function(a,b){return (a.d||"9").localeCompare(b.d||"9");});
-  else if (s==="upd") view.sort(function(a,b){return (b.p||"").localeCompare(a.p||"");});
-  else if (s==="big") view.sort(function(a,b){return b.mb-a.mb;});
-  else if (s==="small") view.sort(function(a,b){return (a.mb||1e9)-(b.mb||1e9);});
-  if (!keepPage) page = 1;
-  var f = isFiltering();
-  $("#shelves").style.display = f ? "none" : "";
-  $("#quick").style.display = f ? "none" : "";
-  $("#hero").style.display = (f || !heroCount) ? "none" : "";
-  var titles = {all:"Catálogo",g:"Jogos",u:"Updates",d:"DLCs",fav:"Favoritos",ps2:"PS2 no PS4"};
-  $("#title").textContent = state.q ? 'Busca: "' + state.q + '"' : titles[state.v] || "Catálogo";
-  $$("#nav a").forEach(function(a){ a.className = a.getAttribute("data-v")===state.v ? "on" : ""; });
-  syncControls();
-  render();
-  writeHash();
-}
-function syncControls(){
-  $("#fType").value = (state.v==="ps2") ? "all" : state.v;
-  $("#fOrig").value = state.v==="ps2" ? "ps2" : state.orig;
-  var map = {fLang:"lang", fGen:"gen", fFw:"fw", fReg:"reg", fSrv:"srv", fSort:"sort"};
-  for (var id in map){ var el=$("#"+id); el.value = state[map[id]]; el.className = "chip" + (state[map[id]]!=="all" && map[id]!=="sort" ? " set" : ""); }
-  $("#fOrig").className = "chip" + (($("#fOrig").value!=="all") ? " set" : "");
-  $("#tPkg").className = "chip" + (state.pkg?" on":"");
-  $("#tMp").className = "chip" + (state.mp?" on":"");
-  $("#tYt").className = "chip" + (state.yt?" on":"");
-  $("#tNew").className = "chip" + (state.nw?" on":"");
-  $("#vGrid").style.opacity = prefs.list ? .5 : 1; $("#vList").style.opacity = prefs.list ? 1 : .5;
-}
-function render(){
-  var total=view.length, pages=Math.max(1,Math.ceil(total/PER));
-  if (page>pages) page=pages;
-  $("#count").textContent = total.toLocaleString("pt-BR") + (total===1?" jogo":" jogos");
-  var slice=view.slice((page-1)*PER, page*PER);
-  if (!slice.length){
-    $("#list").innerHTML = '<div class="note">' + (state.v==="fav" ? "Você ainda não marcou favoritos.<br>Toque na ☆ de um jogo para guardar aqui." : "Nada encontrado com esses filtros.<br><button class=\"chip\" id=\"clear2\">Limpar filtros</button>") + '</div>';
-    var c2=$("#clear2"); if (c2) c2.onclick=clearAll;
-  } else {
-    $("#list").innerHTML = '<div class="'+(prefs.list?"list":"grid")+'">' + slice.map(cardHTML).join("") + '</div>';
-  }
-  var pg="", win=2;
-  function mk(n,l,on,dis){ return '<button '+(dis?"disabled ":"")+'class="'+(on?"on":"")+'" data-p="'+n+'">'+(l||n)+'</button>'; }
-  if (pages>1){
-    pg += mk(page-1,"‹",false,page<=1);
-    for (var n=1;n<=pages;n++){
-      if (n===1||n===pages||Math.abs(n-page)<=win) pg += mk(n,null,n===page);
-      else if (Math.abs(n-page)===win+1) pg += '<button disabled>…</button>';
-    }
-    pg += mk(page+1,"›",false,page>=pages);
-  }
-  $("#pager").innerHTML = pg;
-}
-
-/* ---------- card ---------- */
-function cardHTML(g){
-  var cov = coverURL(g, 300), b = "";
-  if (g.o==="ps2") b += '<span class="b b-ps2">PS2</span>';
-  if (g.o==="pc") b += '<span class="b b-pc">PC</span>';
-  if (has(g.t,"g")) b += '<span class="b b-g">Jogo</span>';
-  if (has(g.t,"u")) b += '<span class="b b-u">Upd</span>';
-  if (has(g.t,"d")) b += '<span class="b b-d">DLC</span>';
-  if (has(g.pt,"d")) b += '<span class="b b-br" title="Dublado em português">PT-BR Dub</span>';
-  else if (has(g.pt,"l")) b += '<span class="b b-lg" title="Menus e legendas em português">PT-BR Leg</span>';
-  var ok = prefs.fw && fwOK(g.f);
-  var fw = g.f ? '<span class="'+(ok?"okfw":"")+'">'+(ok?"✔ ":"")+fwTxt(g.f)+'</span>' : "";
-  return '<a class="card" href="#jogo='+esc(g.i)+'" data-id="'+esc(g.i)+'">'
-    + '<div class="cover">' + (cov ? '<img referrerpolicy="no-referrer" loading="lazy" src="'+esc(cov)+'" alt="" onerror="imgFail(this)">' : "")
-    + '<div class="ph"'+(cov?' style="z-index:-1"':"")+'>'+esc(g.n)+'</div>'
-    + '<div class="badges">'+b+'</div>'
-    + '<button class="fav'+(favs[g.i]?" on":"")+'" data-fav="'+esc(g.i)+'" title="Favoritar">'+(favs[g.i]?"★":"☆")+'</button></div>'
-    + '<div class="c-body"><div class="c-name">'+esc(g.n)+'</div><div class="c-meta">'+fw+(g.s?'<span>'+esc(g.s)+'</span>':"")+(g.r?'<span>'+esc(g.r)+'</span>':"")+'</div></div></a>';
-}
-
-/* ---------- destaque e prateleiras ---------- */
-var heroCount = 0, heroTimer = null;
 function byUpd(a,b){ return (b.p||"").localeCompare(a.p||""); }
 function byDate(a,b){ return (b.d||"").localeCompare(a.d||""); }
-function buildHero(){
-  var picks = ALL.filter(function(g){return g.c && has(g.t,"g") && !g.fx && !g.o && fwOK(g.f);}).sort(byUpd).slice(0,6);
-  heroCount = picks.length;
-  if (picks.length<2){ $("#hero").style.display="none"; return; }
-  var st=$("#heroStage"), th=$("#thumbs");
-  st.innerHTML = picks.map(function(g,i){return '<div class="hero-bg'+(i?"":" is-on")+'" data-bg="'+esc(coverURL(g,800))+'"></div>';}).join("")
-    + '<div class="hero-shade"></div>'
-    + picks.map(function(g,i){return '<div class="hero-cover'+(i?"":" is-on")+'"><img onerror="imgFail(this)" src="'+esc(coverURL(g,300))+'" alt=""></div>';}).join("")
-    + picks.map(function(g,i){return '<div class="slide'+(i?"":" is-on")+'"><span class="tag">Atualizado '+esc(dateBR(g.p))+'</span><h2>'+esc(g.n)+'</h2><p>'
-        + [g.gen?g.gen.join(", "):"", g.f?"Firmware "+fwTxt(g.f):"", g.s, has(g.pt,"d")?"PT-BR Dublado":has(g.pt,"l")?"PT-BR Legendado":""].filter(Boolean).map(esc).join(" · ")
-        + '</p><p class="desc" data-desc="'+esc(g.i)+'"></p><button class="cta" data-id="'+esc(g.i)+'">Ver downloads</button></div>';}).join("");
-  th.innerHTML = picks.map(function(g,i){return '<button class="thumb'+(i?"":" is-on")+'" data-i="'+i+'" title="'+esc(g.n)+'"><img onerror="imgFail(this)" src="'+esc(coverURL(g,240))+'" alt=""><span class="tp"></span></button>';}).join("");
-  $$(".hero-bg",st).forEach(function(bg){
-    var probe = new Image(), src = bg.getAttribute("data-bg");
-    probe.onload = function(){ bg.style.backgroundImage = "url('" + probe.src + "')"; };
-    probe.onerror = function(){ imgFail(probe); };
-    probe.src = src;
+function okFW(g){ return fwOK(g.f); }
+
+function renderHome(){
+  var games = ALL.filter(function(g){ return g.c && has(g.t,"g") && okFW(g); });
+  var fresh = games.filter(function(g){ return !g.fx; });
+  var feat = fresh.filter(function(g){ return !g.o && (has(g.pt,"d")||has(g.pt,"l")) && g.ds; }).sort(byUpd).slice(0,8);
+  if (feat.length<3) feat = fresh.sort(byUpd).slice(0,8);
+  var list = Object.keys(ACC.list).map(function(id){ return BYID[id]; }).filter(Boolean);
+  var seen = (ACC.seen||[]).map(function(id){ return BYID[id]; }).filter(Boolean);
+  var gc={}; games.forEach(function(g){ (g.gen||[]).forEach(function(x){ gc[x]=(gc[x]||0)+1; }); });
+  var gens = Object.keys(gc).sort(function(a,b){ return gc[b]-gc[a]; }).slice(0,7);
+  var html = billboardHTML() + '<div class="rows">'
+    + rowHTML(T("row.cont"), seen.slice(0,20), "")
+    + rowHTML(T("row.top"), fresh.slice().sort(byUpd).slice(0,10), "", true)
+    + rowHTML(T("row.list"), list.slice(0,30), "lista")
+    + rowHTML(T("row.dub"), games.filter(function(g){ return has(g.pt,"d"); }).sort(byUpd).slice(0,30), "f/lang=d")
+    + rowHTML(T("row.leg"), games.filter(function(g){ return has(g.pt,"l") && !has(g.pt,"d"); }).sort(byUpd).slice(0,30), "f/lang=l")
+    + rowHTML(T("row.ps2"), ALL.filter(function(g){ return g.o==="ps2" && g.c; }).sort(byUpd).slice(0,30), "f/plat=ps2")
+    + rowHTML(T("row.pkg"), fresh.filter(function(g){ return g.pk && !g.o; }).sort(byUpd).slice(0,30), "f/more=pkg");
+  gens.forEach(function(x, i){
+    html += rowHTML(G(x), fresh.filter(function(g){ return (g.gen||[]).indexOf(x)>=0; }).sort(byUpd).slice(0,30), "f/gen="+encodeURIComponent(x));
+    if (i===1) html += rowHTML(T("row.mp"), fresh.filter(function(g){ return g.mp; }).sort(byUpd).slice(0,30), "f/more=mp");
+    if (i===3) html += rowHTML(T("row.new"), games.slice().sort(byDate).slice(0,30), "f/sort=new");
   });
-  var i=0,t=0,paused=false,DUR=6500,STEP=100;
-  var parts = [$$(".hero-bg",st),$$(".hero-cover",st),$$(".slide",st),$$(".thumb",th)];
-  function show(n){ i=(n+picks.length)%picks.length; t=0;
-    parts.forEach(function(list){ list.forEach(function(el,k){ el.className = el.className.replace(/ ?is-on/g,"") + (k===i?" is-on":""); }); });
-    $$(".tp",th).forEach(function(p){p.style.width="0%";}); }
-  $$(".thumb",th).forEach(function(b,k){ b.onclick=function(){show(k);}; });
-  $("#hero").onmouseenter=function(){paused=true;}; $("#hero").onmouseleave=function(){paused=false;};
-  clearInterval(heroTimer);
-  heroTimer = setInterval(function(){ if(paused||d.hidden) return; t+=STEP; var p=$$(".tp",th)[i]; if(p) p.style.width=Math.min(100,t/DUR*100)+"%"; if(t>=DUR) show(i+1); }, STEP);
-  setTimeout(function(){ loadDescs(function(){ $$("[data-desc]",st).forEach(function(p){ var x=DESC[p.getAttribute("data-desc")]; if(x) p.textContent = x.length>220 ? x.slice(0,220)+"…" : x; }); }); }, 1500);
-}
-function shelfHTML(title, items, go){
-  if (!items.length) return "";
-  return '<section class="shelf" data-shelf><div class="shelf-h"><span class="bar"></span><h3>'+esc(title)+'</h3>'
-    + (go ? '<a href="#" class="all" data-goto="'+go+'">Ver todos ›</a>' : "")
-    + '<div class="arrows"><button class="arrow" data-dir="-1" aria-label="Anterior">‹</button><button class="arrow" data-dir="1" aria-label="Próximo">›</button></div></div>'
-    + '<div class="track">'+items.map(cardHTML).join("")+'</div></section>';
-}
-function wireShelves(root){
-  $$("[data-shelf]", root).forEach(function(sh){
-    var track=$(".track",sh), arr=$$(".arrow",sh);
-    function upd(){ var max=track.scrollWidth-track.clientWidth-2; arr.forEach(function(a){ a.disabled = a.getAttribute("data-dir")==="-1" ? track.scrollLeft<=2 : track.scrollLeft>=max; }); }
-    arr.forEach(function(a){ a.onclick=function(){ scrollSmooth(track, +a.getAttribute("data-dir")*track.clientWidth*0.85); }; });
-    track.addEventListener("scroll",upd); window.addEventListener("resize",upd); upd();
-  });
-}
-function buildShelves(){
-  var ok = ALL.filter(function(g){return g.c && fwOK(g.f);});
-  var games = ok.filter(function(g){return has(g.t,"g");});
-  var seen = store.get("inv-seen", []).map(function(id){ return BYID[id]; }).filter(Boolean);
-  var html = shelfHTML("★ Meus favoritos", ALL.filter(function(g){return favs[g.i];}).slice(0,24), "v:fav")
-    + shelfHTML("Vistos recentemente", seen.slice(0,16), "")
-    + shelfHTML("Atualizados esta semana", games.filter(function(g){return !g.fx;}).sort(byUpd).slice(0,24), "sort:upd")
-    + shelfHTML("Dublados em português (PT-BR)", games.filter(function(g){return has(g.pt,"d");}).sort(byUpd).slice(0,24), "lang:d")
-    + shelfHTML("Menus e legendas em português (PT-BR)", games.filter(function(g){return has(g.pt,"l") && !has(g.pt,"d");}).sort(byUpd).slice(0,24), "lang:l")
-    + shelfHTML("🕹️ Clássicos do PS2 convertidos para PS4", ok.filter(function(g){return g.o==="ps2";}).sort(byUpd).slice(0,24), "orig:ps2")
-    + shelfHTML("👥 Para jogar com amigos", games.filter(function(g){return g.mp && !g.fx;}).sort(byUpd).slice(0,24), "mp:1")
-    + shelfHTML("Lançamentos mais novos", games.slice().sort(byDate).slice(0,24), "sort:new")
-    + shelfHTML("Edições completas com DLCs", games.filter(function(g){return has(g.t,"d");}).sort(byUpd).slice(0,24), "v:d")
-    + shelfHTML("Jogos leves (até 2 GB)", games.filter(function(g){return g.mb>0 && g.mb<=2048;}).sort(byUpd).slice(0,24), "sort:small");
-  $("#shelves").innerHTML = html;
-  wireShelves($("#shelves"));
-}
-function scrollSmooth(el, dx){
-  var start=el.scrollLeft, t0=Date.now(), dur=320;
-  (function step(){ var p=Math.min(1,(Date.now()-t0)/dur); p=1-Math.pow(1-p,3); el.scrollLeft=start+dx*p; if(p<1) (window.requestAnimationFrame||setTimeout)(step,16); })();
+  html += rowHTML(T("row.light"), fresh.filter(function(g){ return g.mb>0 && g.mb<=2048; }).sort(byUpd).slice(0,30), "f/sort=small") + '</div>';
+  $("#app").innerHTML = html;
+  wireRows($("#app"));
+  startBB(feat);
 }
 
-/* ---------- janela do jogo ---------- */
-var cur = {id:"", v:0, tab:"", trailer:false};
-function pickVersion(g){
-  // prefere a versão dublada em PT-BR, depois legendada, depois a que roda no firmware
-  var best=0, bestScore=-1;
-  g.V.forEach(function(v,i){
-    var s = 0;
-    if ((v.a||[]).indexOf("pt-br")>=0) s += 4;
-    if ((v.l||[]).indexOf("pt-br")>=0) s += 2;
-    var fws = v.k.filter(function(k){return k[0]==="g" && k[2];}).map(function(k){return k[2];});
-    if (!fws.length || fws.some(fwOK)) s += 1;
-    if (s>bestScore){ bestScore=s; best=i; }
-  });
-  return best;
+/* ---------------- explorar com filtros combináveis ---------------- */
+var F = {plat:{}, lang:{}, gen:{}, more:{}, fw:"", sort:"upd", q:""}, shown = 60;
+function emptyF(){ F = {plat:{}, lang:{}, gen:{}, more:{}, fw:ACC.fw||"", sort:"upd", q:""}; }
+function anyOf(set, test){ var ks=Object.keys(set); if(!ks.length) return true; for (var i=0;i<ks.length;i++) if (test(ks[i])) return true; return false; }
+function passes(g){
+  if (!anyOf(F.plat, function(p){ return p==="ps4" ? !g.o : g.o===p; })) return false;
+  if (!anyOf(F.lang, function(l){ return has(g.pt, l); })) return false;
+  if (!anyOf(F.gen, function(x){ return (g.gen||[]).indexOf(x)>=0; })) return false;
+  for (var m in F.more){
+    if (m==="pkg" && !g.pk) return false;
+    if (m==="upd" && !has(g.t,"u")) return false;
+    if (m==="dlc" && !has(g.t,"d")) return false;
+    if (m==="mp" && !g.mp) return false;
+    if (m==="yt" && !g.yt) return false;
+    if (m==="fresh" && g.fx) return false;
+  }
+  if (F.fw){ var my=parseFloat(F.fw); if (g.f && g.f>my+0.001) return false; }
+  if (F.q){ var w=norm(F.q).split(" "); for (var i=0;i<w.length;i++) if (g.q.indexOf(w[i])<0) return false; }
+  return true;
 }
-function langLine(title, list){
-  if (!list) return '<div><b>'+title+'</b> <span style="color:var(--dim)">não informado</span></div>';
-  var br = list.indexOf("pt-br")>=0, pt = list.indexOf("pt")>=0;
-  return '<div><b>'+title+'</b> ' + (br ? '<span class="yes">✔ Português (Brasil)</span>' : pt ? '<span class="yes">✔ Português (Portugal)</span>' : '<span class="no">✘ Sem português</span>')
-    + ' <span style="color:var(--dim)">· ' + list.map(function(c){return LNAME[c]||c;}).join(", ") + '</span></div>';
+function sorted(list){
+  var s=F.sort;
+  if (s==="az") return list.sort(function(a,b){ return a.n.toLowerCase()<b.n.toLowerCase()?-1:1; });
+  if (s==="new") return list.sort(byDate);
+  if (s==="big") return list.sort(function(a,b){ return b.mb-a.mb; });
+  if (s==="small") return list.sort(function(a,b){ return (a.mb||1e9)-(b.mb||1e9); });
+  return list.sort(byUpd);
+}
+function fToHash(){
+  var p=[]; ["plat","lang","gen","more"].forEach(function(k){ var v=Object.keys(F[k]); if(v.length) p.push(k+"="+v.map(encodeURIComponent).join(",")); });
+  if (F.fw && F.fw!==(ACC.fw||"")) p.push("fw="+F.fw); if (F.sort!=="upd") p.push("sort="+F.sort); if (F.q) p.push("q="+encodeURIComponent(F.q));
+  return "f/"+p.join("&");
+}
+function fFromHash(h){
+  emptyF();
+  h.split("&").forEach(function(kv){ var i=kv.indexOf("="); if(i<0) return; var k=kv.slice(0,i), v=decodeURIComponent(kv.slice(i+1));
+    if (F[k] && typeof F[k]==="object") v.split(",").forEach(function(x){ if(x) F[k][decodeURIComponent(x)]=1; }); else if (k in F) F[k]=v; });
+}
+function chip(group, val, label, green){ var on = !!F[group][val]; return '<button class="chip'+(on?" on":"")+(green?" g":"")+'" data-f="'+group+'" data-v="'+esc(val)+'">'+label+'</button>'; }
+function cnt(test){ var n=0; for (var i=0;i<ALL.length;i++) if (test(ALL[i])) n++; return n; }
+function renderBrowse(){
+  var gc={}; ALL.forEach(function(g){ (g.gen||[]).forEach(function(x){ gc[x]=(gc[x]||0)+1; }); });
+  var html = '<div class="fbar"><h1>'+T("f.title")+'</h1><p class="sub">'+T("f.sub")+'</p><div class="fgroups">'
+   + '<div class="fg"><b>'+T("f.plat")+'</b><div class="chips">'+chip("plat","ps4",T("o.ps4")+" ("+cnt(function(g){return !g.o;})+")")+chip("plat","ps2",T("ps2")+" ("+cnt(function(g){return g.o==="ps2";})+")")+chip("plat","pc",T("pc")+" ("+cnt(function(g){return g.o==="pc";})+")")+'</div></div>'
+   + '<div class="fg"><b>'+T("f.lang")+'</b><div class="chips">'+chip("lang","d",T("dub")+" ("+cnt(function(g){return has(g.pt,"d");})+")",1)+chip("lang","l",T("leg")+" ("+cnt(function(g){return has(g.pt,"l");})+")",1)+chip("lang","t",T("ptpt")+" ("+cnt(function(g){return has(g.pt,"t");})+")",1)+'</div></div>'
+   + '<div class="fg"><b>'+T("f.more")+'</b><div class="chips">'+chip("more","pkg",T("pkg"))+chip("more","upd",T("upd"))+chip("more","dlc",T("dlc"))+chip("more","mp",T("f.mp"))+chip("more","yt",T("f.yt"))+chip("more","fresh",T("f.fresh"))+'</div></div>'
+   + '<div class="fg"><b>'+T("f.fw")+'</b><select class="chip" id="ffw"><option value="">'+T("f.fwall")+'</option>'+FWS.map(function(f){ return '<option value="'+f+'"'+(F.fw===f?" selected":"")+'>'+T("f.runs",f)+'</option>'; }).join("")+'</select></div>'
+   + '<div class="fg"><b>'+T("f.sort")+'</b><select class="chip" id="fsort">'+["upd","az","new","big","small"].map(function(s){ return '<option value="'+s+'"'+(F.sort===s?" selected":"")+'>'+T("s."+s)+'</option>'; }).join("")+'</select></div>'
+   + '</div><div class="fg" style="width:100%"><b>'+T("f.gen")+'</b><div class="chips">'+Object.keys(gc).sort(function(a,b){ return gc[b]-gc[a]; }).map(function(x){ return chip("gen",x,G(x)+" ("+gc[x]+")"); }).join("")+'</div></div>'
+   + '<div class="active" id="active"></div></div><div id="res"></div>';
+  $("#app").innerHTML = html;
+  $("#ffw").onchange=function(){ F.fw=this.value; shown=60; refreshBrowse(); };
+  $("#fsort").onchange=function(){ F.sort=this.value; shown=60; refreshBrowse(); };
+  refreshBrowse();
+}
+function refreshBrowse(){
+  var list = sorted(ALL.filter(passes));
+  var act = "";
+  ["plat","lang","gen","more"].forEach(function(k){ Object.keys(F[k]).forEach(function(v){
+    var lbl = k==="gen" ? G(v) : k==="plat" ? T(v==="ps4"?"o.ps4":v) : k==="lang" ? T({d:"dub",l:"leg",t:"ptpt"}[v]) : T({pkg:"pkg",upd:"upd",dlc:"dlc",mp:"f.mp",yt:"f.yt",fresh:"f.fresh"}[v]);
+    act += '<button class="chip" data-rm="'+k+'" data-v="'+esc(v)+'">'+esc(lbl)+'</button>'; }); });
+  if (F.q) act += '<button class="chip" data-rm="q">"'+esc(F.q)+'"</button>';
+  $("#active").innerHTML = '<span class="count">'+T("f.count", list.length.toLocaleString())+'</span>' + act + (act?'<button class="chip" id="fclear" style="border-color:transparent;background:transparent;color:#54b9c5">'+T("f.clear")+'</button>':'');
+  $$(".chips .chip").forEach(function(b){ var g=b.getAttribute("data-f"), v=b.getAttribute("data-v"); if (g) b.className = "chip"+(F[g][v]?" on":"")+(g==="lang"?" g":""); });
+  $("#res").innerHTML = list.length ? '<div class="grid">'+list.slice(0,shown).map(function(g){ return tile(g); }).join("")+'</div>'+(list.length>shown?'<button class="more-btn" id="more">'+T("f.more2")+' ('+(list.length-shown)+')</button>':'') : '<div class="empty">'+T("f.empty")+'</div>';
+  var fc=$("#fclear"); if (fc) fc.onclick=function(){ var q=F.q; emptyF(); F.q=""; $("#q").value=""; shown=60; renderBrowse(); };
+  var mb=$("#more"); if (mb) mb.onclick=function(){ shown+=60; refreshBrowse(); };
+  var h = "#"+fToHash(); if (location.hash!==h){ try{ history.replaceState(null,"",h); }catch(e){} }
+}
+function renderList(){
+  var list = Object.keys(ACC.list).map(function(id){ return BYID[id]; }).filter(Boolean);
+  $("#app").innerHTML = '<div class="fbar"><h1>'+T("nav.list")+'</h1></div>' + (list.length ? '<div class="grid">'+list.map(function(g){ return tile(g); }).join("")+'</div>' : '<div class="empty">'+T("list.empty")+'</div>');
+}
+
+/* ---------------- detalhes ---------------- */
+var cur={id:"",v:0,tab:"",tr:false};
+function pickV(g){ var best=0,sc=-1; g.V.forEach(function(v,i){ var s=0; if((v.a||[]).indexOf("pt-br")>=0) s+=4; if((v.l||[]).indexOf("pt-br")>=0) s+=2; var f=v.k.filter(function(k){return k[0]==="g"&&k[2];}).map(function(k){return k[2];}); if(!f.length||f.some(fwOK)) s+=1; if(s>sc){sc=s;best=i;} }); return best; }
+function langRow(title, list){
+  if (!list) return '<div><b>'+title+':</b> <span style="color:var(--dim)">'+T("m.notinf")+'</span></div>';
+  var br=list.indexOf("pt-br")>=0, pt=list.indexOf("pt")>=0, N=LNAME[LANG]||LNAME.pt;
+  return '<div><b>'+title+':</b> '+(br?'<span class="yes">✔ '+N["pt-br"]+'</span>':pt?'<span class="yes">✔ '+N.pt+'</span>':'<span class="no">✘ '+T("m.nopt")+'</span>')
+    +' <span style="color:var(--dim)">· '+list.map(function(c){ return N[c]||c; }).join(", ")+'</span></div>';
 }
 function openGame(id, vi, tab){
-  var g = BYID[id]; if(!g) return;
-  if (cur.id !== id){
-    cur = {id:id, v:pickVersion(g), tab:"", trailer:false};
-    var seen = store.get("inv-seen", []).filter(function(x){return x!==id;}); seen.unshift(id); store.set("inv-seen", seen.slice(0,30));
-  }
-  if (vi!=null) { cur.v = vi; cur.tab = ""; }
-  if (tab) cur.tab = tab;
-  var v = g.V[cur.v] || g.V[0];
-  var groups = {}, order = [];
-  v.k.forEach(function(k){ if (!groups[k[0]]) { groups[k[0]]=[]; order.push(k[0]); } groups[k[0]].push(k); });
+  var g=BYID[id]; if(!g) return;
+  if (cur.id!==id){ cur={id:id,v:pickV(g),tab:"",tr:false}; ACC.seen=(ACC.seen||[]).filter(function(x){return x!==id;}); ACC.seen.unshift(id); ACC.seen=ACC.seen.slice(0,30); saveAcc(); }
+  if (vi!=null){ cur.v=vi; cur.tab=""; }
+  if (tab) cur.tab=tab;
+  var v=g.V[cur.v]||g.V[0], groups={}, order=[];
+  v.k.forEach(function(k){ if(!groups[k[0]]){ groups[k[0]]=[]; order.push(k[0]); } groups[k[0]].push(k); });
   order.sort(function(a,b){ return "gudx".indexOf(a)-"gudx".indexOf(b); });
-  if (order.indexOf(cur.tab)<0) cur.tab = order[0];
-  var cov = coverURL(g,300);
-  var html = '<button class="xbtn" id="xbtn" aria-label="Fechar">×</button>'
-    + '<div class="sheet-top"><div class="sheet-cov"><div class="cover">'+(cov?'<img referrerpolicy="no-referrer" onerror="imgFail(this)" src="'+esc(cov)+'" alt="">':'<div class="ph">'+esc(g.n)+'</div>')+'</div></div><div>'
-    + '<h2>'+esc(g.n)+'</h2><div class="meta">'
-    + (g.o==="ps2"?'<span>🕹️ PS2 convertido para PS4</span>':g.o==="pc"?'<span>💻 PC convertido para PS4</span>':'')
-    + (g.gen?'<span>'+esc(g.gen.join(", "))+'</span>':'')
-    + (g.mp?'<span>👥 Multijogador</span>':'')
-    + (g.f?'<span class="'+(prefs.fw&&fwOK(g.f)?"g":"")+'">Firmware '+fwTxt(g.f)+'</span>':'')
-    + (g.s?'<span>'+esc(g.s)+'</span>':'')
-    + (g.d?'<span>Lançado em '+dateBR(g.d)+'</span>':'')
-    + (g.p?'<span>Links atualizados em '+dateBR(g.p)+'</span>':'')
-    + '</div><div class="actions">'
-    + '<button class="chip" data-fav="'+esc(g.i)+'">'+(favs[g.i]?"★ Favorito":"☆ Favoritar")+'</button>'
-    + (g.yt?'<button class="chip" id="trl">▶ Ver trailer</button>':'<a class="chip" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(g.n+" PS4 gameplay")+'">▶ Gameplay no YouTube</a>')
-    + '<button class="chip" id="share">🔗 Copiar link</button>'
-    + '</div></div></div>'
-    + (cur.trailer && g.yt ? '<div class="trailer" style="margin-top:16px"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(g.yt)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>' : '')
-    + (g.ds ? '<div class="about" id="about">Carregando descrição…</div>' : '')
-    + (g.V.length>1 ? '<div class="vtabs">' + g.V.map(function(x,i){
-        var tagl = (x.a||[]).indexOf("pt-br")>=0 ? " · PT-BR Dublado" : (x.l||[]).indexOf("pt-br")>=0 ? " · PT-BR Legendado" : "";
-        return '<button class="vtab'+(i===cur.v?" on":"")+'" data-vi="'+i+'">Versão '+esc(x.r||"?")+tagl+'<small>'+esc(x.c||"sem código")+(x.por?" · por "+esc(x.por):"")+'</small></button>';
-      }).join("") + '</div>' : '')
-    + '<div class="langs">'
-    + (g.V.length===1 ? '<div style="margin-bottom:6px"><b>Versão</b> '+esc((v.c||"sem código")+(v.r?" · "+v.r:""))+(v.por?' <span style="color:var(--dim)">· por '+esc(v.por)+'</span>':'')+'</div>' : '')
-    + langLine("🎙️ Dublagem (voz)", v.a) + langLine("💬 Menus e legendas", v.l)
-    + '</div>'
-    + '<div class="tabs">' + order.map(function(t){return '<button class="tab'+(t===cur.tab?" on":"")+'" data-tab="'+t+'">'+KIND[t]+'<small>'+groups[t].length+'</small></button>';}).join("") + '</div>'
-    + '<div class="dls">'
-    + (g.fx ? '<div class="warn">⚠️ Este jogo só está na base antiga (parada desde jan/2026). Muitos desses links já foram apagados pelos servidores.</div>' : '')
-    + (v.pw ? '<div class="pw">🔑 Senha dos arquivos:<code>'+esc(v.pw)+'</code><button class="chip" data-copy="'+esc(v.pw)+'">Copiar</button></div>' : '')
-    + (v.ob ? '<div class="tip">📝 '+esc(v.ob)+'</div>' : '')
-    + (prefs.fw ? '' : '<div class="tip">Dica: toque em <b>Meu PS4</b> no topo e escolha seu firmware para ver em verde o que roda no seu console.</div>')
-    + groups[cur.tab].map(function(k){
-        var ok = fwOK(k[2]);
-        var st = prefs.fw && k[2] ? (ok ? '<span class="pill ok">✔ Roda no seu '+esc(prefs.fw)+'</span>' : '<span class="pill no">Precisa de '+fwTxt(k[2])+'</span>') : "";
-        var links = k[3].slice().sort(function(a,b){ return ((b[0]===prefs.srv)*4 + (b[2]==="pkg")*2) - ((a[0]===prefs.srv)*4 + (a[2]==="pkg")*2); });
-        var anyPkg = links.some(function(l){return l[2]==="pkg";});
-        return '<div class="dl'+(prefs.fw && k[2] ? (ok?" ok":" no") : "")+'"><div class="dl-h"><span class="dn">'+esc(k[1])+'</span>' + st
-          + (anyPkg ? '<span class="pill ok">📦 .pkg direto</span>' : '') + '</div>'
-          + '<div class="srv">' + links.map(function(l,i){
-              var badge = l[2]==="pkg" ? "<i>PKG</i>" : l[2]==="rar" ? "<i>RAR</i>" : "";
-              return '<a class="'+(i?"":"first")+(l[0]===prefs.srv?" pref":"")+'" href="'+esc(l[1])+'" target="_blank" rel="noopener nofollow">'+esc(l[0])+badge+'</a>';
-            }).join("") + '</div></div>';
-      }).join("")
-    + '<div class="tip">PKG = instala direto no PS4. RAR = precisa extrair no PC antes (senha acima). Se um link estiver fora do ar, tente outro servidor.</div>'
-    + '</div>';
-  var rel = related(g);
-  if (rel.length) html += '<div class="related" data-shelf><div class="shelf-h"><h4>Parecidos com este</h4><div class="arrows"><button class="arrow" data-dir="-1">‹</button><button class="arrow" data-dir="1">›</button></div></div><div class="track">'+rel.map(cardHTML).join("")+'</div></div>';
-  $("#sheet").innerHTML = html;
-  $("#modal").className = "modal on";
-  d.documentElement.style.overflow = "hidden";
-  wireShelves($("#sheet"));
-  if (g.ds) loadDescs(function(){ var a=$("#about"); if (a && cur.id===id) a.textContent = DESC[id] || ""; });
-  $$(".tab", $("#sheet")).forEach(function(b){ b.onclick=function(){ openGame(id, null, b.getAttribute("data-tab")); }; });
-  $$(".vtab", $("#sheet")).forEach(function(b){ b.onclick=function(){ openGame(id, +b.getAttribute("data-vi")); }; });
-  var tr=$("#trl"); if (tr) tr.onclick=function(){ cur.trailer=!cur.trailer; openGame(id); };
-  $("#share").onclick = function(){ copy(location.href.split("#")[0] + "#jogo=" + id, "Link copiado!"); };
-  if (location.hash !== "#jogo="+id) { try{ history.pushState(null,"","#jogo="+id); }catch(e){ location.hash = "jogo="+id; } }
+  if (order.indexOf(cur.tab)<0) cur.tab=order[0];
+  var c=cover(g,800), inList=!!ACC.list[g.i], N={g:T("m.game"),u:T("m.update"),d:T("m.dlc"),x:T("m.extra")};
+  var html = '<div class="box"><button class="x" id="mx">×</button>'
+   + '<div class="box-hero" id="bhero" style="background-image:url(\''+esc(c)+'\')">'
+   + (cur.tr && g.yt ? '<iframe src="https://www.youtube-nocookie.com/embed/'+esc(g.yt)+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'
+      : '<div class="shade"></div><div class="inner"><h2>'+esc(g.n)+'</h2><div class="bb-actions">'
+        + '<a class="btn play" href="#dl" id="goDl">'+T("bb.play")+'</a>'
+        + '<button class="btn more" data-fav="'+esc(g.i)+'">'+T(inList?"btn.inlist":"btn.list")+'</button>'
+        + (g.yt?'<button class="btn more" id="trl">'+T("m.trailer")+'</button>':'')
+        + '<button class="btn more" id="share">'+T("m.share")+'</button></div></div>')
+   + '</div><div class="box-body"><div class="cols"><div class="main">'
+   + '<div class="meta-line">'+(g.f?'<span class="'+(ACC.fw&&fwOK(g.f)?"match":"")+'">'+(ACC.fw&&fwOK(g.f)?T("m.runs",ACC.fw):"FW "+fwTxt(g.f))+'</span>':'')+(g.d?'<span>'+year(g.d)+'</span>':'')+(g.s?'<span>'+esc(g.s)+'</span>':'')+platPill(g)+langPill(g)+extraPills(g)+'</div>'
+   + (g.ds ? '<p class="desc" id="mdesc">'+T("m.loaddesc")+'</p><p class="tr-note" id="mtr"></p>' : '')
+   + '</div><div class="side">'
+   + '<div>'+T("m.origin")+' <span>'+T("o."+(g.o||"ps4"))+'</span></div>'
+   + (g.gen?'<div>'+T("m.genres")+' <span>'+esc(g.gen.map(G).join(", "))+'</span></div>':'')
+   + (g.mp?'<div><span>👥 '+T("mp")+'</span></div>':'')
+   + (g.d?'<div>'+T("m.release")+' <span>'+dateFmt(g.d)+'</span></div>':'')
+   + (g.p?'<div>'+T("m.updated")+' <span>'+dateFmt(g.p)+'</span></div>':'')
+   + (g.r?'<div>'+T("m.region")+' <span>'+esc(g.r)+'</span></div>':'')
+   + (g.f?'<div>'+T("m.fw")+' <span>'+fwTxt(g.f)+'</span></div>':'')
+   + '</div></div>'
+   + (g.V.length>1 ? '<div class="sect">'+T("m.version")+'</div><div class="vers">'+g.V.map(function(x,i){
+        var tg=(x.a||[]).indexOf("pt-br")>=0?' · <span class="yes">'+T("dub")+'</span>':(x.l||[]).indexOf("pt-br")>=0?' · <span class="yes">'+T("leg")+'</span>':'';
+        return '<button class="ver'+(i===cur.v?" on":"")+'" data-vi="'+i+'">'+esc(x.r||"?")+tg+'<small>'+esc(x.c||"—")+(x.por?" · "+T("m.by")+" "+esc(x.por):"")+'</small></button>'; }).join("")+'</div>' : '')
+   + '<div class="langbox">'+(g.V.length===1?'<div style="color:var(--dim)">'+esc((v.c||"")+(v.r?" · "+v.r:""))+(v.por?" · "+T("m.by")+" "+esc(v.por):"")+'</div>':'')
+   + langRow("🎙 "+T("m.voice"), v.a) + langRow("💬 "+T("m.screen"), v.l) + '</div>'
+   + '<div class="sect" id="dl">'+T("m.files")+'</div>'
+   + '<div class="tabs">'+order.map(function(t){ return '<button class="tab'+(t===cur.tab?" on":"")+'" data-tab="'+t+'">'+N[t]+' ('+groups[t].length+')</button>'; }).join("")+'</div>'
+   + (g.fx?'<div class="warn">⚠ '+T("m.old")+'</div>':'')
+   + (v.pw?'<div class="pw">🔑 '+T("m.pw")+'<code>'+esc(v.pw)+'</code><button class="chip" data-copy="'+esc(v.pw)+'">'+T("m.copy")+'</button></div>':'')
+   + (v.ob?'<div class="hint" style="margin:0 0 12px">📝 '+esc(v.ob)+'</div>':'')
+   + groups[cur.tab].map(function(k){
+       var ok=fwOK(k[2]), st = ACC.fw && k[2] ? (ok?'<span class="pl dub">✔ '+T("m.runs",ACC.fw)+'</span>':'<span class="pl upd">'+T("m.needs",fwTxt(k[2]))+'</span>') : (k[2]?'<span class="pl" style="background:#2a2b35">FW '+fwTxt(k[2])+'</span>':'');
+       var links=k[3].slice().sort(function(a,b){ return ((b[0]===ACC.srv)*4+(b[2]==="pkg")*2)-((a[0]===ACC.srv)*4+(a[2]==="pkg")*2); });
+       return '<div class="file"><div class="fh"><span>'+esc(k[1])+'</span>'+st+(links.some(function(l){return l[2]==="pkg";})?'<span class="pl pkg">'+T("pkg")+'</span>':'')+'</div><div class="hosts">'
+         + links.map(function(l,i){ return '<a class="'+(i?"":"first")+(l[0]===ACC.srv?" pref":"")+'" href="'+esc(l[1])+'" target="_blank" rel="noopener nofollow">'+esc(l[0])+(l[2]==="pkg"?"<i>PKG</i>":l[2]==="rar"?"<i>RAR</i>":"")+'</a>'; }).join("")+'</div></div>';
+     }).join("")
+   + '<p class="hint">'+T("m.hint")+'</p>';
+  var sim = similar(g);
+  if (sim.length) html += '<div class="sect">'+T("m.similar")+'</div><div class="slider"><button class="nav l">‹</button><div class="track">'+sim.map(function(x){ return tile(x); }).join("")+'</div><button class="nav r">›</button></div>';
+  html += '</div></div>';
+  var m=$("#modal"); m.innerHTML=html; m.className="modal on"; d.documentElement.style.overflow="hidden";
+  wireRows(m);
+  if (g.ds) getDesc(id, function(t, translated, pending){ var p=$("#mdesc"); if(p && cur.id===id){ p.textContent=t; $("#mtr").textContent = translated ? T("m.tr") : ""; } });
+  $$(".tab",m).forEach(function(b){ b.onclick=function(){ openGame(id,null,b.getAttribute("data-tab")); }; });
+  $$(".ver",m).forEach(function(b){ b.onclick=function(){ openGame(id,+b.getAttribute("data-vi")); }; });
+  var tr=$("#trl"); if(tr) tr.onclick=function(){ cur.tr=true; openGame(id); };
+  var sh=$("#share"); if(sh) sh.onclick=function(){ copy(location.href.split("#")[0]+"#jogo/"+id); };
+  var gd=$("#goDl"); if(gd) gd.onclick=function(e){ e.preventDefault(); $("#dl").scrollIntoView(); };
+  if (location.hash!=="#jogo/"+id){ try{ history.pushState({m:1},"","#jogo/"+id); }catch(e){} }
 }
-function related(g){
+function similar(g){
   if (!g.gen) return [];
-  return ALL.filter(function(x){ return x!==g && x.c && x.gen && x.gen[0]===g.gen[0] && fwOK(x.f) && (!g.o || x.o===g.o); })
-    .sort(function(a,b){ return ((has(b.pt,"d")||has(b.pt,"l"))-(has(a.pt,"d")||has(a.pt,"l"))) || byUpd(a,b); }).slice(0,14);
+  return ALL.filter(function(x){ return x!==g && x.c && x.gen && x.gen[0]===g.gen[0] && okFW(x) && (x.o||"")===(g.o||""); })
+    .sort(function(a,b){ return ((has(b.pt,"d")||has(b.pt,"l"))-(has(a.pt,"d")||has(a.pt,"l"))) || byUpd(a,b); }).slice(0,16);
 }
-function closeModal(){
-  if ($("#modal").className.indexOf("on")<0) return;
-  $("#modal").className = "modal"; d.documentElement.style.overflow = ""; $("#sheet").innerHTML = ""; cur.id = "";
-  if (/^#jogo=/.test(location.hash)) { try{ history.pushState(null,"",location.pathname+location.search+hashFor()); }catch(e){} }
-}
-function copy(txt, msg){
-  var ok=false, ta=d.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; d.body.appendChild(ta); ta.select();
-  try{ ok=d.execCommand("copy"); }catch(e){} d.body.removeChild(ta);
-  toast(ok ? (msg||"Copiado!") : txt);
+function closeModal(back){
+  var m=$("#modal"); if (m.className.indexOf("on")<0) return;
+  m.className="modal"; m.innerHTML=""; d.documentElement.style.overflow=""; cur.id="";
+  if (back!==false && /^#(jogo|conta|apoiar)/.test(location.hash)){ try{ history.back(); }catch(e){} }
 }
 
-/* ---------- preferências ---------- */
-function openPrefs(){
-  var cnt={}; ALL.forEach(function(g){ for(var s in g.srvs) cnt[s]=(cnt[s]||0)+1; });
-  var srvs = Object.keys(cnt).filter(function(s){return cnt[s]>=100 && s!=="Link protegido";}).sort(function(a,b){return cnt[b]-cnt[a];});
-  $("#sheet").innerHTML = '<button class="xbtn" id="xbtn" aria-label="Fechar">×</button><div class="dls prefs"><h2 style="margin:6px 0 20px">Meu PS4</h2>'
-    + '<div class="row"><label>Firmware do meu console</label><div class="opts">'
-    + '<button class="chip'+(!prefs.fw?" on":"")+'" data-pfw="">Não sei / todos</button>'
-    + FWS.map(function(f){return '<button class="chip'+(prefs.fw===f?" on":"")+'" data-pfw="'+f+'">'+f+'</button>';}).join("") + '</div>'
-    + '<div class="tip">A loja esconde o que não roda no seu PS4 e marca em verde o que roda.</div></div>'
-    + '<div class="row"><label>Servidor de download preferido</label><div class="opts">'
-    + '<button class="chip'+(!prefs.srv?" on":"")+'" data-psrv="">Qualquer</button>'
-    + srvs.map(function(s){return '<button class="chip'+(prefs.srv===s?" on":"")+'" data-psrv="'+esc(s)+'">'+esc(s)+'</button>';}).join("") + '</div>'
-    + '<div class="tip">Use o servidor onde você tem conta. Ele aparece primeiro e com borda amarela em cada jogo.</div></div>'
-    + '<div class="row"><label>Mostrar sempre</label><div class="opts">'
-    + '<button class="chip'+(prefs.pkg?" on":"")+'" id="pPkg">📦 Só jogos com .pkg direto</button></div>'
-    + '<div class="tip">Útil para instalar direto pelo PS4, sem passar pelo PC para extrair .rar.</div></div>'
-    + '<div class="row"><label>Dados guardados neste aparelho</label><div class="opts">'
-    + '<button class="chip" id="clrSeen">Limpar "vistos recentemente"</button><button class="chip" id="clrCache">Baixar o catálogo de novo</button></div></div>'
-    + '</div>';
-  $("#modal").className = "modal on"; d.documentElement.style.overflow = "hidden"; cur.id = "";
-  $$("[data-pfw]").forEach(function(b){ b.onclick=function(){ prefs.fw=b.getAttribute("data-pfw"); store.set("inv-prefs",prefs); state.fw=prefs.fw||"all"; buildFilters(); buildHero(); buildShelves(); apply(); openPrefs(); toast(prefs.fw?"Mostrando o que roda no "+prefs.fw:"Mostrando todos os firmwares"); }; });
-  $$("[data-psrv]").forEach(function(b){ b.onclick=function(){ prefs.srv=b.getAttribute("data-psrv"); store.set("inv-prefs",prefs); openPrefs(); toast(prefs.srv?"Servidor preferido: "+prefs.srv:"Sem servidor preferido"); }; });
-  $("#pPkg").onclick=function(){ prefs.pkg=!prefs.pkg; store.set("inv-prefs",prefs); state.pkg=prefs.pkg; apply(); openPrefs(); };
-  $("#clrSeen").onclick=function(){ store.set("inv-seen",[]); buildShelves(); toast("Lista limpa"); };
-  $("#clrCache").onclick=function(){ try{localStorage.removeItem(CACHE_KEY);}catch(e){} location.reload(); };
+/* ---------------- painéis ---------------- */
+function openAccount(){
+  var cntS={}; ALL.forEach(function(g){ for (var s in g.srvs) cntS[s]=(cntS[s]||0)+1; });
+  var srvs=Object.keys(cntS).filter(function(s){ return cntS[s]>=100 && s!=="Link protegido"; }).sort(function(a,b){ return cntS[b]-cntS[a]; });
+  var m=$("#modal");
+  m.innerHTML='<div class="panel"><button class="x" id="mx">×</button><h2>'+T("acc.title")+'</h2><p>'+T("acc.txt")+'</p>'
+   + '<label style="font-weight:800">'+T("acc.name")+'</label><input class="field" id="aname" value="'+esc(ACC.name||"")+'" maxlength="40">'
+   + '<label style="font-weight:800">'+T("acc.fw")+'</label><select class="field" id="afw"><option value="">'+T("f.fwall")+'</option>'+FWS.map(function(f){ return '<option'+(ACC.fw===f?" selected":"")+'>'+f+'</option>'; }).join("")+'</select>'
+   + '<label style="font-weight:800">'+T("acc.srv")+'</label><select class="field" id="asrv"><option value="">'+T("acc.any")+'</option>'+srvs.map(function(s){ return '<option'+(ACC.srv===s?" selected":"")+'>'+esc(s)+'</option>'; }).join("")+'</select>'
+   + '<button class="btn play" id="asave" style="width:100%;justify-content:center">'+T("acc.saved")+' ✓</button>'
+   + '<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">'
+   + '<label style="font-weight:800">'+T("acc.code")+'</label><textarea class="field" id="acode" rows="3" readonly>'+esc(accCode())+'</textarea>'
+   + '<button class="btn more" id="acopy">'+T("acc.copy")+'</button>'
+   + '<label style="font-weight:800;display:block;margin-top:16px">'+T("acc.paste")+'</label><textarea class="field" id="apaste" rows="2"></textarea>'
+   + '<button class="btn more" id="aload">'+T("acc.load")+'</button></div>';
+  m.className="modal on"; d.documentElement.style.overflow="hidden";
+  $("#asave").onclick=function(){ ACC.name=$("#aname").value.trim(); ACC.fw=$("#afw").value; ACC.srv=$("#asrv").value; saveAcc(); applyStatic(); toast(T("acc.saved")); closeModal(); route(); };
+  $("#acopy").onclick=function(){ copy($("#acode").value); };
+  $("#aload").onclick=function(){ try{ loadCode($("#apaste").value); applyStatic(); toast(T("acc.ok")); closeModal(); route(); }catch(e){ toast(T("acc.bad")); } };
+  if (location.hash!=="#conta"){ try{ history.pushState({m:1},"","#conta"); }catch(e){} }
+}
+function openDonate(){
+  var m=$("#modal");
+  m.innerHTML='<div class="panel" style="text-align:center"><button class="x" id="mx">×</button><h2>'+T("don.title")+'</h2><p>'+T("don.txt")+'</p>'
+   + '<img class="pixqr" src="pix.svg" alt="QR Code Pix"><p style="margin:0 0 14px">'+T("don.scan")+'</p>'
+   + '<p style="color:#fff;margin:0 0 4px">'+T("don.key")+' <b>'+PIX_KEY+'</b></p><p style="color:#fff;margin:0 0 16px">'+T("don.name")+' <b>'+PIX_NAME+'</b></p>'
+   + '<div class="pixcode">'+esc(PIX)+'</div>'
+   + '<button class="btn play" data-copy="'+esc(PIX)+'">'+T("don.copy")+'</button><button class="btn more" data-copy="91984074247">'+T("don.copykey")+'</button></div>';
+  m.className="modal on"; d.documentElement.style.overflow="hidden";
+  if (location.hash!=="#apoiar"){ try{ history.pushState({m:1},"","#apoiar"); }catch(e){} }
 }
 
-/* ---------- busca com sugestões ---------- */
-var sIdx = -1;
-function suggest(){
-  var q = norm($("#q").value), box = $("#sugg");
-  if (q.length < 2 || !ALL.length){ box.style.display="none"; return; }
-  var w = q.split(" "), res = [];
-  for (var i=0;i<ALL.length && res.length<7;i++){ var g=ALL[i], ok=true; for (var j=0;j<w.length;j++) if (g.q.indexOf(w[j])<0){ok=false;break;} if (ok) res.push(g); }
-  if (!res.length){ box.style.display="none"; return; }
-  sIdx = -1;
-  box.innerHTML = res.map(function(g){ return '<a href="#jogo='+esc(g.i)+'" data-id="'+esc(g.i)+'" class="sg"><img onerror="imgFail(this)" src="'+esc(coverURL(g,120))+'" alt=""><span>'+esc(g.n)+'<small>'+[g.o==="ps2"?"PS2":"",g.r,g.f?fwTxt(g.f):"",has(g.pt,"d")?"PT-BR Dublado":has(g.pt,"l")?"PT-BR Legendado":""].filter(Boolean).join(" · ")+'</small></span></a>'; }).join("");
-  box.style.display = "block";
-}
-
-/* ---------- endereço (#) ---------- */
-var HK = {v:"ver", orig:"origem", lang:"idioma", gen:"genero", reg:"reg", srv:"srv", sort:"ord", q:"q"};
-function hashFor(){
-  var p=[];
-  for (var k in HK) if (state[k]!==BLANK[k]) p.push(HK[k]+"="+encodeURIComponent(state[k]));
-  ["pkg","mp","yt","nw"].forEach(function(k){ if (state[k] && !(k==="pkg" && prefs.pkg)) p.push(k+"=1"); });
-  if (page>1) p.push("pag="+page);
-  return p.length ? "#"+p.join("&") : "";
-}
-function writeHash(){ if (/^#jogo=/.test(location.hash)) return; var h=hashFor(); if(location.hash!==h){ try{ history.replaceState(null,"",location.pathname+location.search+(h||"")); }catch(e){} } }
-function applyHash(first){
+/* ---------------- rotas ---------------- */
+function setMenu(go){ $$("#menu a").forEach(function(a){ a.className = a.getAttribute("data-go")===go ? "on" : ""; }); }
+function route(){
+  if (!CAT) return;
+  applyStatic();
   var h = location.hash.replace(/^#/,"");
-  if (/^jogo=/.test(h)) { if (!first && CAT) openGame(decodeURIComponent(h.slice(5))); return; }
-  closeModal();
-  var p={}; h.split("&").forEach(function(kv){ var i=kv.indexOf("="); if(i>0) p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1)); });
-  state = copyOf(BLANK); state.fw = prefs.fw||"all"; state.pkg = !!prefs.pkg;
-  for (var k in HK) if (p[HK[k]]) state[k] = p[HK[k]];
-  ["pkg","mp","yt","nw"].forEach(function(k){ if (p[k]) state[k]=true; });
-  $("#q").value = state.q;
-  page = parseInt(p.pag,10)||1;
-  if (!first){ apply(true); }
+  if (/^jogo\//.test(h)){ if ($("#app").innerHTML.indexOf("billboard")<0 && $("#app").innerHTML.indexOf("fbar")<0) renderHome(); openGame(decodeURIComponent(h.slice(5))); return; }
+  if (h==="conta"){ if (!$("#app").innerHTML || $("#app").innerHTML.indexOf("spin")>=0) renderHome(); openAccount(); return; }
+  if (h==="apoiar"){ if (!$("#app").innerHTML || $("#app").innerHTML.indexOf("spin")>=0) renderHome(); openDonate(); return; }
+  closeModal(false);
+  clearInterval(bbTimer);
+  if (/^f\//.test(h)){ fFromHash(h.slice(2)); $("#q").value=F.q; shown=60; setMenu(F.plat.ps2?"ps2":F.lang.d?"dub":F.sort==="new"?"new":F.plat.ps4?"ps4":""); renderBrowse(); window.scrollTo(0,0); return; }
+  if (h==="lista"){ setMenu("list"); renderList(); window.scrollTo(0,0); return; }
+  setMenu("home"); renderHome(); window.scrollTo(0,0);
+}
+function go(h){ if (location.hash==="#"+h) route(); else location.hash = h; }
+
+/* ---------------- busca ---------------- */
+var sIdx=-1;
+function suggest(){
+  var q=norm($("#q").value), box=$("#sugg");
+  if (q.length<2){ box.style.display="none"; return; }
+  var w=q.split(" "), res=[];
+  for (var i=0;i<ALL.length && res.length<7;i++){ var g=ALL[i], ok=true; for (var j=0;j<w.length;j++) if (g.q.indexOf(w[j])<0){ ok=false; break; } if (ok) res.push(g); }
+  sIdx=-1;
+  box.innerHTML = res.map(function(g){ return '<a href="#jogo/'+esc(g.i)+'" class="sg" data-id="'+esc(g.i)+'"><img src="'+esc(cover(g,120))+'" alt="" onerror="imgFail(this)"><span>'+esc(g.n)+'<small>'+[g.o==="ps2"?"PS2 → PS4":g.o==="pc"?"PC → PS4":"PS4",g.r,g.f?"FW "+fwTxt(g.f):"",has(g.pt,"d")?T("dub"):has(g.pt,"l")?T("leg"):""].filter(Boolean).join(" · ")+'</small></span></a>'; }).join("");
+  box.style.display = res.length ? "block" : "none";
 }
 
-/* ---------- eventos ---------- */
-function clearAll(){ state=copyOf(BLANK); state.fw=prefs.fw||"all"; state.pkg=!!prefs.pkg; $("#q").value=""; apply(); }
-function scrollToList(){ var y=$("#filters").getBoundingClientRect().top + (window.pageYOffset||0) - 80; window.scrollTo(0, y); }
+/* ---------------- eventos ---------------- */
 d.addEventListener("click", function(e){
-  var t = e.target, el;
-  if ((el = t.closest("[data-fav]"))){ e.preventDefault(); e.stopPropagation(); var id=el.getAttribute("data-fav");
-    if (favs[id]) delete favs[id]; else favs[id]=1; store.set("inv-favs",favs);
-    $$('[data-fav="'+id+'"]').forEach(function(b){ var on=!!favs[id]; if(b.className.indexOf("chip")>=0) b.textContent=on?"★ Favorito":"☆ Favoritar"; else { b.className="fav"+(on?" on":""); b.textContent=on?"★":"☆"; } });
-    toast(favs[id]?"Guardado nos favoritos":"Removido dos favoritos");
-    if (state.v==="fav") apply(true);
+  var t=e.target, el;
+  if ((el=t.closest("[data-fav]"))){ e.preventDefault(); e.stopPropagation(); var id=el.getAttribute("data-fav");
+    if (ACC.list[id]) delete ACC.list[id]; else ACC.list[id]=1; saveAcc();
+    toast(T(ACC.list[id]?"fav.add":"fav.del"));
+    $$('[data-fav="'+id+'"]').forEach(function(b){ var on=!!ACC.list[id]; if (b.className.indexOf("circ")>=0){ b.className="circ"+(on?" on":""); b.textContent=on?"✓":"＋"; } else b.textContent=T(on?"btn.inlist":"btn.list"); });
     return; }
-  if ((el = t.closest("[data-copy]"))){ e.preventDefault(); copy(el.getAttribute("data-copy"), "Senha copiada!"); return; }
-  if ((el = t.closest(".card,.cta,.sg"))){ e.preventDefault(); $("#sugg").style.display="none"; cur.id=""; openGame(el.getAttribute("data-id")); return; }
-  if ((el = t.closest("[data-goto]"))){ e.preventDefault(); var kv=el.getAttribute("data-goto").split(":");
-    state=copyOf(BLANK); state.fw=prefs.fw||"all"; state.pkg=!!prefs.pkg; state[kv[0]] = kv[1]==="1" ? true : kv[1]; apply(); scrollToList(); return; }
-  if ((el = t.closest("[data-p]")) && !el.disabled){ page=+el.getAttribute("data-p"); render(); writeHash(); scrollToList(); return; }
+  if ((el=t.closest("[data-copy]"))){ e.preventDefault(); copy(el.getAttribute("data-copy")); return; }
+  if ((el=t.closest("[data-open]"))){ e.preventDefault(); e.stopPropagation(); $("#sugg").style.display="none"; openGame(el.getAttribute("data-open")); return; }
+  if ((el=t.closest(".sg"))){ e.preventDefault(); $("#sugg").style.display="none"; openGame(el.getAttribute("data-id")); return; }
+  if ((el=t.closest(".t"))){ e.preventDefault(); openGame(el.getAttribute("data-id")); return; }
+  if ((el=t.closest("[data-f]"))){ var g=el.getAttribute("data-f"), v=el.getAttribute("data-v"); if (F[g][v]) delete F[g][v]; else F[g][v]=1; shown=60; refreshBrowse(); return; }
+  if ((el=t.closest("[data-rm]"))){ var k=el.getAttribute("data-rm"); if (k==="q"){ F.q=""; $("#q").value=""; } else delete F[k][el.getAttribute("data-v")]; shown=60; refreshBrowse(); return; }
+  if (t.id==="mx" || t.id==="modal"){ closeModal(); return; }
   if (!t.closest(".search")) $("#sugg").style.display="none";
 });
-$("#modal").onclick = function(e){ if (e.target.id==="modal" || e.target.id==="xbtn") closeModal(); };
+/* foco com o controle do PS4 / teclado: muda o destaque como na Netflix */
+d.addEventListener("focusin", function(e){ var el=e.target.closest && e.target.closest(".t"); if (el && $("#bb")){ bbLock=true; showBB(BYID[el.getAttribute("data-id")]); } });
+d.addEventListener("mouseover", function(e){ var el=e.target.closest && e.target.closest(".rows .t"); if (el && $("#bb") && window.innerWidth>700){ clearTimeout(d.hovT); d.hovT=setTimeout(function(){ bbLock=true; showBB(BYID[el.getAttribute("data-id")]); }, 450); } });
 d.addEventListener("keydown", function(e){
-  var k = e.key || "";
-  if (k==="Escape"||e.keyCode===27){ closeModal(); $("#sugg").style.display="none"; }
-  if ((k==="/"||e.keyCode===191) && d.activeElement.tagName!=="INPUT"){ e.preventDefault(); $("#q").focus(); }
+  var k=e.key||"", c=e.keyCode;
+  if (k==="Escape"||c===27){ closeModal(); $("#sugg").style.display="none"; return; }
+  if ((k==="Enter"||c===13) && d.activeElement && d.activeElement.className==="t"){ openGame(d.activeElement.getAttribute("data-id")); return; }
+  var a=d.activeElement;
+  if (a && /\bt\b/.test(a.className) && (c===37||c===39)){ e.preventDefault(); var n = c===39 ? a.nextElementSibling : a.previousElementSibling; if (n){ n.focus(); n.scrollIntoView && n.scrollIntoView({block:"nearest",inline:"nearest"}); } }
 });
-window.addEventListener("popstate", function(){ applyHash(false); });
+window.addEventListener("hashchange", route);
+window.addEventListener("scroll", function(){ $("#top").className = "top" + ((window.pageYOffset||0)>30 ? " solid" : ""); });
 var qt;
-$("#q").addEventListener("input", function(){ suggest(); clearTimeout(qt); qt=setTimeout(function(){ state.q=$("#q").value.trim(); apply(); },300); });
+$("#q").addEventListener("input", function(){ suggest(); clearTimeout(qt); qt=setTimeout(function(){ var v=$("#q").value.trim(); if (v.length>=2){ emptyF(); F.q=v; go(fToHash()); } },500); });
 $("#q").addEventListener("keydown", function(e){
-  var items=$$(".sg"), k=e.key||"";
-  if ((k==="ArrowDown"||e.keyCode===40) && items.length){ e.preventDefault(); sIdx=Math.min(items.length-1,sIdx+1); }
-  else if ((k==="ArrowUp"||e.keyCode===38) && items.length){ e.preventDefault(); sIdx=Math.max(-1,sIdx-1); }
-  else if (k==="Enter"||e.keyCode===13){ if (sIdx>=0 && items[sIdx]){ e.preventDefault(); $("#sugg").style.display="none"; openGame(items[sIdx].getAttribute("data-id")); } else { $("#sugg").style.display="none"; $("#q").blur(); scrollToList(); } return; }
+  var items=$$(".sg"), c=e.keyCode;
+  if (c===40 && items.length){ e.preventDefault(); sIdx=Math.min(items.length-1,sIdx+1); }
+  else if (c===38 && items.length){ e.preventDefault(); sIdx=Math.max(-1,sIdx-1); }
+  else if (c===13){ $("#sugg").style.display="none"; if (sIdx>=0 && items[sIdx]) openGame(items[sIdx].getAttribute("data-id")); else { emptyF(); F.q=$("#q").value.trim(); go(fToHash()); } $("#q").blur(); return; }
   else return;
-  items.forEach(function(a,i){ a.className = "sg" + (i===sIdx?" on":""); });
+  items.forEach(function(a,i){ a.className="sg"+(i===sIdx?" on":""); });
 });
-$("#fType").onchange=function(){ state.v=this.value; apply(); };
-$("#fOrig").onchange=function(){ if (state.v==="ps2") state.v="all"; state.orig=this.value; apply(); };
-$("#fLang").onchange=function(){ state.lang=this.value; apply(); };
-$("#fGen").onchange=function(){ state.gen=this.value; apply(); };
-$("#fFw").onchange=function(){ state.fw=this.value; apply(); };
-$("#fReg").onchange=function(){ state.reg=this.value; apply(); };
-$("#fSrv").onchange=function(){ state.srv=this.value; apply(); };
-$("#fSort").onchange=function(){ state.sort=this.value; apply(); };
-$("#tPkg").onclick=function(){ state.pkg=!state.pkg; apply(); };
-$("#tMp").onclick=function(){ state.mp=!state.mp; apply(); };
-$("#tYt").onclick=function(){ state.yt=!state.yt; apply(); };
-$("#tNew").onclick=function(){ state.nw=!state.nw; apply(); };
-$("#vGrid").onclick=function(){ prefs.list=false; store.set("inv-prefs",prefs); apply(true); };
-$("#vList").onclick=function(){ prefs.list=true; store.set("inv-prefs",prefs); apply(true); };
-$("#clear").onclick=clearAll;
-$$("#nav a").forEach(function(a){ a.onclick=function(e){ e.preventDefault(); state=copyOf(BLANK); state.fw=prefs.fw||"all"; state.pkg=!!prefs.pkg; state.v=a.getAttribute("data-v"); apply(); if(state.v!=="all") scrollToList(); else window.scrollTo(0,0); }; });
-$("#home").onclick=function(e){ e.preventDefault(); clearAll(); window.scrollTo(0,0); };
-$("#fwbtn").onclick=openPrefs;
-$("#mode").onclick=function(){ prefs.light=!prefs.light; store.set("inv-prefs",prefs); d.documentElement.className = prefs.light ? "light" : ""; };
-window.addEventListener("scroll", function(){ var y=window.pageYOffset||0; $("#hdr").className = "hdr" + (y>40?" is-scrolled":""); $("#totop").style.display = y>900 ? "flex" : "none"; });
-$("#totop").onclick=function(){ window.scrollTo(0,0); };
-if (prefs.light) d.documentElement.className="light";
+$("#lang").onchange=function(){ LANG=this.value; saveAcc(); route(); };
+$("#btnDonate").onclick=function(){ go("apoiar"); };
+$("#footDonate").onclick=function(e){ e.preventDefault(); go("apoiar"); };
+$("#btnAccount").onclick=function(){ go("conta"); };
+$("#home").onclick=function(e){ e.preventDefault(); go(""); };
+$$("#menu a").forEach(function(a){ a.onclick=function(e){ e.preventDefault(); var g=a.getAttribute("data-go");
+  if (g==="home") go(""); else if (g==="list") go("lista");
+  else { emptyF(); if (g==="ps4") F.plat.ps4=1; if (g==="ps2") F.plat.ps2=1; if (g==="dub"){ F.lang.d=1; F.lang.l=1; } if (g==="new") F.sort="new"; go(fToHash()); } }; });
 
-testWebp(function(ok){ webpOK = ok; load(); });
+applyStatic();
+load();
 })();
 </script>
 <script>
-/* compatibilidade: closest() para navegadores antigos (roda antes dos cliques) */
-if (window.Element && !Element.prototype.closest) Element.prototype.closest=function(s){ var el=this, m=Element.prototype.matches||Element.prototype.webkitMatchesSelector; while(el&&el.nodeType===1){ if(m.call(el,s)) return el; el=el.parentNode; } return null; };
+if (window.Element && !Element.prototype.closest) Element.prototype.closest=function(s){ var el=this, m=Element.prototype.matches||Element.prototype.webkitMatchesSelector||Element.prototype.msMatchesSelector; while(el&&el.nodeType===1){ if(m.call(el,s)) return el; el=el.parentNode; } return null; };
 </script>
 </body>
 </html>
